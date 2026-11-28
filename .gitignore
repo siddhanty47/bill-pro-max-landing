@@ -28,3 +28,6 @@ next-env.d.ts
 # superpowers working files (specs, plans, mockups) — local only
 .superpowers/
 docs/superpowers/
+
+# local feature worktrees
+.worktrees/
