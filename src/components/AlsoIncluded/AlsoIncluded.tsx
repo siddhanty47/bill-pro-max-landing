@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import styles from "./AlsoIncluded.module.css";
 
 const ITEMS = [
@@ -38,41 +35,17 @@ const ITEMS = [
   },
 ];
 
-/** Crawlable list of the smaller features that don't get their own panel. */
+/** Crawlable list of the smaller features that don't get their own row. */
 export default function AlsoIncluded() {
-  const listRef = useRef<HTMLUListElement>(null);
-
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          list.classList.add(styles.shown);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(list);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <section className={styles.section} aria-labelledby="also-included">
+    <section className={styles.section} data-nav-theme="light" aria-labelledby="also-included">
       <div className={styles.inner}>
-        <div className={styles.head}>
-          <p className="eyebrow">Also included</p>
-          <h2 id="also-included" className={`display ${styles.title}`}>
-            And the rest
-            <br />
-            <span className="thin">of the paperwork.</span>
-          </h2>
-        </div>
-        <ul ref={listRef} className={styles.list}>
-          {ITEMS.map((it, i) => (
+        <h2 id="also-included" className={styles.title}>
+          And the rest of the paperwork.
+        </h2>
+        <ul className={styles.list}>
+          {ITEMS.map((it) => (
             <li key={it.name}>
-              <span className={styles.no}>{String(i + 6).padStart(2, "0")}</span>
               <h3 className={styles.name}>{it.name}</h3>
               <p className={styles.body}>{it.body}</p>
             </li>

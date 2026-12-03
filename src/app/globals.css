@@ -1,48 +1,71 @@
 /**
  * Global styles for the Bill Pro Max landing page.
- * Colours match bill-pro-max-frontend (black base, #00cc88 accent).
+ * Colours match bill-pro-max-frontend: dark base with the #00cc88 accent, and
+ * the app's light theme (#00875a family) for the light feature band.
  * Type: Archivo (display) · Inter (text) · JetBrains Mono (numbers only) · Caveat (handwriting).
  */
 
 /* ===== Design tokens ===== */
 :root {
-  /* Background layers */
-  --bg-deepest: #000000;
-  --bg-surface: #0a0a0a;
-  --bg-elevated: #111111;
-  --bg-card: #161616;
-  --bg-hover: #1a1a1a;
+  /* Dark surfaces */
+  --bg-page: #070a09;
+  --bg-surface: #0e1311;
+  --bg-raised: rgba(255, 255, 255, 0.03);
 
-  /* Borders / hairlines */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-default: rgba(255, 255, 255, 0.15);
-  --border-medium: rgba(255, 255, 255, 0.25);
+  /* Dark hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-medium: rgba(255, 255, 255, 0.2);
 
-  /* Text */
-  --text-primary: #d4d4d4;
-  --text-secondary: #8a8a8a;
+  /* Dark text */
   --text-heading: #ffffff;
+  --text-strong: #e8ecea;
+  --text-primary: #c9d3cf;
+  --text-secondary: #98a6a0;
+  --text-faint: #7d8a84;
   --text-on-accent: #00130c;
 
-  /* Accent */
+  /* Accent (dark theme) */
   --accent: #00cc88;
   --accent-hover: #00e699;
   --accent-muted: rgba(0, 204, 136, 0.12);
-  --accent-line: rgba(0, 204, 136, 0.35);
-  --accent-ink: rgba(0, 204, 136, 0.55);
+  --accent-soft: rgba(0, 204, 136, 0.45);
+
+  /* Light band (the app's light theme) */
+  --light-bg: #f4f6f5;
+  --light-surface: #ffffff;
+  --light-raised: #fafbfa;
+  --light-heading: #0b0f0d;
+  --light-text: #2a2f2c;
+  --light-secondary: #5f6863;
+  --light-border: rgba(0, 0, 0, 0.08);
+  --light-border-strong: rgba(0, 0, 0, 0.12);
+  --light-fill: rgba(0, 0, 0, 0.03);
+  --light-accent: #00875a;
+  /* Accent for text on light: darker so links and chips pass AA contrast */
+  --light-accent-text: #00704b;
+  --light-accent-muted: rgba(0, 135, 90, 0.1);
 
   /* Status */
-  --status-warning-text: #fbbf24;
-  --status-warning-bg: rgba(251, 191, 36, 0.14);
-  --status-danger-text: #f87171;
-  --status-info-text: #60a5fa;
-  --status-info-bg: rgba(96, 165, 250, 0.12);
+  --status-warning-text: #b45309;
+  --status-warning-bg: rgba(217, 119, 6, 0.1);
+  --status-warning: #d97706;
+  --status-danger-text: #c62828;
+  --status-danger-bg: rgba(220, 38, 38, 0.08);
+  --status-danger-dark-text: #ff8a80;
+  --status-danger-dark-bg: rgba(239, 83, 80, 0.14);
+  --status-info: #3b82c4;
 
-  /* Paper challan (illustration only) */
+  /* Paper (illustrations only) */
   --paper: #efe9da;
   --paper-ink: #1d3a8a;
   --paper-rule: #cfc5ad;
   --paper-label: #6b6252;
+  --paper-desk: #d9d3c4;
+  --paper-sheet: #dfe5e1;
+  --paper-sheet-line: #a9b5af;
+  --paper-sheet-head: #9fb0a8;
+  --paper-sheet-bill: #00a874;
 
   /* Typography (variables set by next/font in layout.tsx) */
   --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
@@ -51,26 +74,25 @@
   --font-hand: var(--font-caveat), cursive;
 
   /* Shape */
-  --radius-btn: 6px;
-  --radius-card: 12px;
-  --radius-panel: 20px;
+  --radius-btn: 8px;
+  --radius-chip: 999px;
+  --radius-field: 8px;
+  --radius-card: 10px;
+  --radius-window: 14px;
+  --radius-panel: 16px;
+
+  /* Shadows */
+  --shadow-window: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(11, 15, 13, 0.28);
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --transition-fast: 0.2s ease;
 
   /* Layout */
-  --container-max: 1200px;
-  --gutter: 40px;
-  --grid-size: 48px;
+  --container-max: 1240px;
+  --gutter: max(5vw, 16px);
 
   color-scheme: dark;
-}
-
-@media (max-width: 860px) {
-  :root {
-    --gutter: 20px;
-  }
 }
 
 /* ===== Reset ===== */
@@ -82,31 +104,25 @@
   padding: 0;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
 html {
   scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--text-primary);
-  background: var(--bg-deepest);
+  background: var(--bg-page);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  /* clip (unlike hidden) doesn't turn body into a scroll container, which
-     keeps iOS native scrolling and sticky sections stable */
+  /* clip (unlike hidden) doesn't turn body into a scroll container */
   overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 ::selection {
@@ -120,76 +136,32 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: inherit;
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
-a:hover {
-  color: var(--accent-hover);
-}
-
 /* ===== Utilities ===== */
 
-/* Blueprint grid background */
-.gridBg {
-  background-image:
-    linear-gradient(var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
-  background-size: var(--grid-size) var(--grid-size);
-  background-position: -1px -1px;
-}
-
+/* Numbers, amounts and document numbers only */
 .mono {
   font-family: var(--font-mono);
-}
-
-/* Small mono label with a leading rule */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--accent);
-  letter-spacing: 0.04em;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 28px;
-  height: 1px;
-  background: var(--accent);
-}
-
-/* Section headline */
-.display {
-  font-family: var(--font-display);
-  font-stretch: 112%;
-  font-weight: 800;
-  color: var(--text-heading);
-  letter-spacing: -0.03em;
-  line-height: 0.98;
-}
-
-.display .thin {
-  font-weight: 300;
-  font-stretch: 100%;
-  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Primary button */
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius-btn);
   background: var(--accent);
   color: var(--text-on-accent);
-  font-weight: 600;
-  font-size: 15px;
-  padding: 13px 22px;
-  border-radius: var(--radius-btn);
+  font-weight: 700;
+  font-size: 16px;
   transition:
     transform 0.25s var(--ease-out),
-    box-shadow 0.25s,
     background 0.2s;
 }
 
@@ -197,20 +169,25 @@ a:hover {
   color: var(--text-on-accent);
   background: var(--accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(0, 204, 136, 0.3);
 }
 
-/* Underlined text link */
-.textLink {
+/* Secondary (outline) button on dark */
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-medium);
   color: var(--text-heading);
-  font-size: 15px;
-  border-bottom: 1px solid var(--border-medium);
-  padding-bottom: 2px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: border-color var(--transition-fast);
 }
 
-.textLink:hover {
+.btnGhost:hover {
   color: var(--text-heading);
-  border-bottom-color: var(--accent);
+  border-color: var(--accent);
 }
 
 .visuallyHidden {
@@ -223,6 +200,10 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {

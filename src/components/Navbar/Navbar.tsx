@@ -1,52 +1,63 @@
 "use client";
 
-import { useRef } from "react";
-import { useScrollUpdate } from "../scroll/ScrollProvider";
+import { useEffect, useRef } from "react";
 import BrandMark from "../shared/BrandMark";
-import { SIGNUP_URL } from "@/lib/site";
-import { stableViewportHeight } from "@/lib/motion";
+import { LOGIN_URL } from "@/lib/site";
 import styles from "./Navbar.module.css";
 
+/**
+ * Fixed header. Clear over the top of the hero, frosted once you scroll, and
+ * light while a `[data-nav-theme="light"]` section sits under it.
+ */
 export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
 
-  useScrollUpdate(() => {
-    const y = window.scrollY;
-    navRef.current?.classList.toggle(styles.scrolled, y > 40);
-    const max = document.documentElement.scrollHeight - stableViewportHeight();
-    if (barRef.current) {
-      barRef.current.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    }
-  });
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const lightSections = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-nav-theme="light"]'),
+    );
+    let queued = false;
+    const update = () => {
+      queued = false;
+      nav.classList.toggle(styles.scrolled, window.scrollY > 10);
+      const mid = nav.offsetHeight / 2;
+      const overLight = lightSections.some((s) => {
+        const r = s.getBoundingClientRect();
+        return r.top <= mid && r.bottom >= mid;
+      });
+      nav.classList.toggle(styles.light, overLight);
+    };
+    const onScroll = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   return (
-    <>
-      <div ref={barRef} className={styles.progress} aria-hidden="true" />
-      <nav ref={navRef} className={styles.nav} aria-label="Main">
-        <a href="#top" className={styles.brand}>
-          <span className={styles.mark}>
-            <BrandMark />
-          </span>
-          Bill Pro Max
-        </a>
-        <div className={styles.links}>
-          <a href="#how-it-works" className={styles.link}>
-            How it works
-          </a>
-          <a href="#features" className={styles.link}>
-            What&apos;s inside
-          </a>
-          <a
-            href={SIGNUP_URL}
-            className={styles.cta}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Start free
-          </a>
-        </div>
-      </nav>
-    </>
+    <nav ref={navRef} className={styles.nav} aria-label="Main">
+      <a href="#top" className={styles.brand}>
+        <span className={styles.mark}>
+          <BrandMark />
+        </span>
+        Bill Pro Max
+      </a>
+      <a href="#features" className={styles.link}>
+        Features
+      </a>
+      <a href={LOGIN_URL} className={styles.login}>
+        Log in
+      </a>
+    </nav>
   );
 }
