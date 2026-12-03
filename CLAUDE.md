@@ -6,7 +6,7 @@ Static marketing/landing page. **Fully independent** — no API calls, no auth, 
 
 - Next.js 15 with App Router, static export (`next build` produces `out/`)
 - TypeScript, CSS modules. No animation or scroll library: CSS transitions/keyframes + small helpers in `lib/motion.ts`
-- Fonts via `next/font/google`: Archivo 800 (headlines only), Inter (text), JetBrains Mono (numbers only, not preloaded), Caveat (handwritten challan in the scan mock, not preloaded)
+- Fonts self-hosted with `next/font/local` (`src/app/fonts/*.woff2`, Latin subset from Google Fonts, OFL; never `next/font/google`, which broke Vercel builds when Google served font URLs without an extension): Archivo 800 (headlines only), Inter (text), JetBrains Mono (numbers only, not preloaded), Caveat (handwritten challan in the scan mock, not preloaded)
 
 ## Structure
 
