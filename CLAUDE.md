@@ -35,13 +35,13 @@ src/
     ├── LegalPage/            # Light reading layout: Navbar + article + Footer
     ├── Docs/                 # DocsShell: sidebar, breadcrumbs, "On this page"; guide body styles
     ├── DeviceMorph/          # Pinned scroll: phone rises, turns, becomes a desktop (timeline.ts → CSS vars)
-    ├── Footer/               # DeviceMorph, closing CTA, links
+    ├── Footer/               # Links; `showcase` (home only) adds DeviceMorph + closing CTA
     └── shared/BrandMark.tsx  # Scaffold logo mark
 ```
 
 ## Design Rules
 
-- Calm and static: content is still; motion is either a one-time reveal on scroll-in or barely visible background drift. The only pinned, scroll-scrubbed section is the footer's DeviceMorph (owner's choice); don't add others.
+- Calm and static: content is still; motion is either a one-time reveal on scroll-in or barely visible background drift. The only pinned, scroll-scrubbed section is the home footer's DeviceMorph (owner's choice; guides and legal pages get the plain links footer); don't add others.
 - Colours match the app (black base, `#00cc88` accent; light band uses `--light-*` tokens, green text on light is `--light-accent-text`). **No terminal styling**: no monospace body text, `[BRACKET]` buttons, `_` cursors, `//` labels or fake shell windows. Monospace is for numbers, amounts and document numbers only.
 - Avoid generic AI-landing tropes (pill "New" badges, gradient shimmer text, emoji icons, icon-card grids). One soft accent glow behind the hero is allowed; no other glow blobs. Visuals come from the trade: paper challans, realistic app screens, real photos.
 - App mockups are `role="img"` with an `aria-label`; text inside them is not headings.

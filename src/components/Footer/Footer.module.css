@@ -3,6 +3,12 @@
   padding: 0 var(--gutter) 40px;
 }
 
+/* Guides and legal pages: links only, set off by a hairline */
+.plain {
+  padding-top: 56px;
+  border-top: 1px solid var(--border-subtle);
+}
+
 /* ===== Phone-to-desktop animation + closing CTA ===== */
 .morph {
   margin: 0 calc(-1 * var(--gutter));
