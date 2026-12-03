@@ -1,64 +1,50 @@
-"use client";
-
-import { useRef } from "react";
-import { useScrollUpdate } from "../scroll/ScrollProvider";
-import { clamp, prefersReducedMotion, stableViewportHeight } from "@/lib/motion";
 import { SIGNUP_URL } from "@/lib/site";
-import ScaffoldDrawing from "./ScaffoldDrawing";
+import HeroDashboard from "./HeroDashboard";
 import styles from "./Hero.module.css";
 
+/** Eight blurred challan and bill sheets drifting behind the hero. Placement lives in CSS (.p1–.p8). */
+const PAPERS = [
+  { id: "p1", bill: false },
+  { id: "p2", bill: true },
+  { id: "p3", bill: false },
+  { id: "p4", bill: true },
+  { id: "p5", bill: false },
+  { id: "p6", bill: false },
+  { id: "p7", bill: false },
+  { id: "p8", bill: true },
+] as const;
+
 export default function Hero() {
-  const artRef = useRef<HTMLDivElement>(null);
-
-  // Drawing drifts down and fades as the page scrolls away.
-  useScrollUpdate(() => {
-    const art = artRef.current;
-    if (!art || prefersReducedMotion()) return;
-    const y = window.scrollY;
-    art.style.transform = `translate3d(0, ${y * 0.25}px, 0) scale(${1 + y * 0.0003})`;
-    art.style.opacity = String(1 - clamp(y / (stableViewportHeight() * 0.9)));
-  });
-
   return (
-    <section id="top" className={`${styles.hero} gridBg`} data-snap>
-      <div className={styles.inner}>
-        <div className={styles.top}>
-          <div>
-            <p className={`eyebrow ${styles.kicker}`}>For scaffolding rental businesses</p>
-            <h1 className={styles.headline}>
-              <span className={styles.w}>Every</span> <span className={styles.w}>pipe,</span>{" "}
-              <span className={styles.w}>coupler</span>
-              <br />
-              <span className={styles.w}>and</span> <span className={styles.w}>plank.</span>
-              <br />
-              <span className={`${styles.w} ${styles.thin}`}>Accounted</span>{" "}
-              <span className={`${styles.w} ${styles.thin}`}>for.</span>
-            </h1>
-          </div>
-          <div>
-            <p className={styles.lede}>
-              What goes out on a challan comes back on a bill. <strong>Bill Pro Max</strong>{" "}
-              tracks every item at every site, works out the rent and GST, and tells you who
-              owes what, so the month-end isn&apos;t a week of retyping.
-            </p>
-            <div className={styles.actions}>
-              <a className="btn" href={SIGNUP_URL} target="_blank" rel="noopener noreferrer">
-                Start free
-              </a>
-              <a className="textLink" href="#how-it-works">
-                Watch a challan become a bill ↓
-              </a>
-            </div>
-          </div>
-        </div>
+    <section id="top" className={styles.hero}>
+      <div className={styles.papers} aria-hidden="true">
+        {PAPERS.map((p) => (
+          <span
+            key={p.id}
+            className={`${styles.paper} ${styles[p.id]} ${p.bill ? styles.bill : ""}`}
+          />
+        ))}
+      </div>
+      <div className={styles.glow} aria-hidden="true" />
 
-        <div ref={artRef} className={styles.art}>
-          <ScaffoldDrawing />
+      <div className={styles.copy}>
+        <h1 className={styles.title}>Every challan, bill and rupee. In one place.</h1>
+        <p className={styles.lede}>
+          Bill Pro Max turns your delivery and return challans into rent, GST bills and dues for
+          every site. No registers, no loose paper.
+        </p>
+        <div className={styles.ctas}>
+          <a href={SIGNUP_URL} className="btn">
+            Start free
+          </a>
+          <a href="#features" className="btnGhost">
+            See how it works
+          </a>
         </div>
       </div>
-      <div className={styles.hint} aria-hidden="true">
-        scroll
-        <i />
+
+      <div className={styles.stage}>
+        <HeroDashboard />
       </div>
     </section>
   );

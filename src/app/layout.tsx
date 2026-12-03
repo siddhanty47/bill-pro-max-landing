@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { Archivo, Caveat, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
+// Headlines only, all at 800: one static weight keeps the hero's LCP font small.
 const archivo = Archivo({
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: ["800"],
   variable: "--font-archivo",
   display: "swap",
 });
@@ -17,16 +18,20 @@ const inter = Inter({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "600", "700"],
   variable: "--font-jetbrains",
   display: "swap",
+  // Numbers only; the fallback mono is fine for the first paint.
+  preload: false,
 });
 
 const caveat = Caveat({
   subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: ["500"],
   variable: "--font-caveat",
   display: "swap",
+  // Only the scanned challan further down the page uses it.
+  preload: false,
 });
 
 export const metadata: Metadata = {

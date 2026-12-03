@@ -12,4 +12,4 @@ npm run dev     # http://localhost:3000
 npm run build   # static export to out/
 ```
 
-Built with Next.js 15 (static export), TypeScript, CSS modules and Lenis for smooth scrolling. See `CLAUDE.md` for structure and design rules.
+Built with Next.js 15 (static export), TypeScript and CSS modules. See `CLAUDE.md` for structure and design rules.
