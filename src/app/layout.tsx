@@ -1,37 +1,48 @@
 import type { Metadata } from "next";
-import { Archivo, Caveat, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
+// Fonts are self-hosted (src/app/fonts, Latin subset from Google Fonts, all SIL Open Font
+// License) so the build never fetches from Google: next/font/google broke on Vercel when Google
+// started serving font URLs without a file extension.
+
 // Headlines only, all at 800: one static weight keeps the hero's LCP font small.
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["800"],
+const archivo = localFont({
+  src: "./fonts/archivo-800.woff2",
+  weight: "800",
   variable: "--font-archivo",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+// Variable font, every weight in one file
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const jetbrainsMono = localFont({
+  src: [
+    { path: "./fonts/jetbrains-mono-400.woff2", weight: "400" },
+    { path: "./fonts/jetbrains-mono-600.woff2", weight: "600" },
+    { path: "./fonts/jetbrains-mono-700.woff2", weight: "700" },
+  ],
   variable: "--font-jetbrains",
   display: "swap",
   // Numbers only; the fallback mono is fine for the first paint.
   preload: false,
+  adjustFontFallback: false,
 });
 
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["500"],
+const caveat = localFont({
+  src: "./fonts/caveat-500.woff2",
+  weight: "500",
   variable: "--font-caveat",
   display: "swap",
   // Only the scanned challan further down the page uses it.
   preload: false,
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
