@@ -1,22 +1,28 @@
 import BrandMark from "../shared/BrandMark";
-import { APP_URL, CONTACT_EMAIL, SIGNUP_URL } from "@/lib/site";
+import { APP_URL, CONTACT_EMAIL, LOGIN_URL, SIGNUP_URL } from "@/lib/site";
 import styles from "./Footer.module.css";
 
 const COLUMNS = [
   {
     label: "Product",
     links: [
-      { href: "#features", text: "Features" },
+      { href: "/#features", text: "Features" },
       { href: SIGNUP_URL, text: "Start free" },
-      { href: APP_URL, text: "Open app" },
+      { href: LOGIN_URL, text: "Log in" },
     ],
   },
   {
     label: "Company",
     links: [
-      { href: `mailto:${CONTACT_EMAIL}`, text: "Contact" },
-      { href: "#", text: "Privacy" },
-      { href: "#", text: "Terms" },
+      { href: `mailto:${CONTACT_EMAIL}`, text: "Contact us" },
+      { href: APP_URL, text: "Open the app" },
+    ],
+  },
+  {
+    label: "Legal",
+    links: [
+      { href: "/privacy/", text: "Privacy policy" },
+      { href: "/terms/", text: "Terms of use" },
     ],
   },
 ];
@@ -65,7 +71,12 @@ export default function Footer() {
             </span>
             Bill Pro Max
           </span>
-          <p className={styles.tagline}>Made for scaffolding rental businesses.</p>
+          <p className={styles.tagline}>
+            Challans, bills, GST and dues for scaffolding and equipment rental businesses.
+          </p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>
+            {CONTACT_EMAIL}
+          </a>
         </div>
         {COLUMNS.map((col) => (
           <nav key={col.label} className={styles.col} aria-label={col.label}>
@@ -79,7 +90,7 @@ export default function Footer() {
         ))}
       </div>
       <div className={styles.bottom}>
-        <span>&copy; 2026 Bill Pro Max</span>
+        <span>&copy; 2026 Bill Pro Max. Made in India.</span>
         <span>Desk photo: Clay Banks on Unsplash</span>
       </div>
     </footer>

@@ -15,6 +15,8 @@ src/
 ├── app/
 │   ├── layout.tsx            # Fonts, metadata, JSON-LD
 │   ├── page.tsx              # Navbar → Hero → Features → AlsoIncluded → Footer
+│   ├── privacy/, terms/      # Legal pages (LegalPage shell); review with owner before changing meaning
+│   ├── sitemap.ts            # Every public URL; add new routes here
 │   └── globals.css           # Tokens (dark + light band) + .btn, .btnGhost, .mono, .visuallyHidden
 ├── lib/
 │   ├── motion.ts             # countUp, formatNumber/formatINR, typeText, reduced-motion helpers
@@ -25,6 +27,7 @@ src/
     ├── Hero/                 # Copy left, tilted HeroDashboard right; blurred papers drift behind
     ├── Features/             # Light band, 4 alternating rows; mocks/*.tsx are the app-screen mockups
     ├── AlsoIncluded/         # Crawlable list of smaller features (keeps SEO text coverage)
+    ├── LegalPage/            # Light reading layout: Navbar + article + Footer
     ├── Footer/               # Desk photo (public/img/desk-*) with app screen composited, CTA, links
     └── shared/BrandMark.tsx  # Scaffold logo mark
 ```
@@ -41,6 +44,11 @@ src/
 - `useReveal(ref, …)`: the server renders the **finished** state (crawlable, works without JS). On mount the client adds the `armed` class and resets `[data-to]` numbers to 0; when visible it adds `play`, counts numbers up once and runs `onPlay`. Reduced motion skips all of it.
 - Put transitions on the `.armed.play` state only, so arming is instant and never visible.
 - Staggered steps use `data-step="n"` → `--n`; delay is `calc(var(--base) + var(--n) * var(--gap))`.
+
+## URLs
+
+- `trailingSlash: true`: pages export as `out/<page>/index.html`. Link internal pages with a trailing slash (`/privacy/`) and home sections as `/#features` so links work from every page.
+- Share image: `public/og-image.png` (1200×630), referenced in `layout.tsx` metadata.
 
 ## Styling
 
