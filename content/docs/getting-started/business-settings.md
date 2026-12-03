@@ -1,0 +1,35 @@
+---
+title: Business settings
+description: Your GST details, default tax rates, billing cycle, payment terms and what prints on bills and challans.
+order: 3
+updated: 3 December 2026
+shots:
+  - file: business-settings.png
+    path: /business
+---
+
+Open the business menu at the top of the app and click **Settings**. The page has three sections, each with its own
+**Edit** button.
+
+![The business settings page](img/business-settings.png "Business settings: contact, billing and documents")
+
+## Contact and address
+
+Name, address, phone, email, **GST number**, **PAN** and **State code**. If you leave PAN empty,
+bills read it from your GSTIN. The state code fills in from the GSTIN.
+
+## Billing settings
+
+| Setting | What it does |
+|---|---|
+| Billing cycle | Monthly, weekly or yearly. New agreements start with this. |
+| Default SGST / CGST / IGST (%) | Rates a new bill starts with. Most scaffolding rent is billed at 9% + 9%, or 18% IGST; see [GST on scaffolding rent](/docs/gst/gst-on-scaffolding-rent/). |
+| Payment due days | How many days after the bill date a bill becomes overdue. |
+| Credit-note deadline | The last day (default 30 November) to issue credit notes for the previous financial year. See [The credit note deadline](/docs/gst/credit-note-deadline/). |
+
+## Documents (PDF)
+
+- **Invoice terms:** one per line. They print on bills and credit and debit notes.
+- **Challan terms:** one per line. They print on delivery and return challans.
+- **Signatory name** and **signatory title.** If you leave the title empty, it prints
+  "Authorised Signatory".

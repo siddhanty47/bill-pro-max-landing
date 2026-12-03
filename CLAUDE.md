@@ -16,11 +16,13 @@ src/
 │   ├── layout.tsx            # Fonts, metadata, JSON-LD
 │   ├── page.tsx              # Navbar → Hero → Features → AlsoIncluded → Footer
 │   ├── privacy/, terms/      # Legal pages (LegalPage shell); review with owner before changing meaning
-│   ├── sitemap.ts            # Every public URL; add new routes here
+│   ├── docs/                 # /docs/, /docs/[section]/, /docs/[section]/[topic]/ — built from content/docs
+│   ├── sitemap.ts            # Every public URL (docs URLs come from content/docs)
 │   └── globals.css           # Tokens (dark + light band) + .btn, .btnGhost, .mono, .visuallyHidden
 ├── lib/
 │   ├── motion.ts             # countUp, formatNumber/formatINR, typeText, reduced-motion helpers
 │   ├── useReveal.ts          # One-time reveal on scroll-in (see Motion)
+│   ├── docs/                 # content.ts (reads content/docs), markdown.ts (figures, callouts, link check)
 │   └── site.ts               # APP_URL, SIGNUP_URL (/register), LOGIN_URL, CONTACT_EMAIL
 └── components/
     ├── Navbar/               # Sticky; frosted dark, switches to light over [data-nav-theme="light"] sections
@@ -28,6 +30,7 @@ src/
     ├── Features/             # Light band, 4 alternating rows; mocks/*.tsx are the app-screen mockups
     ├── AlsoIncluded/         # Crawlable list of smaller features (keeps SEO text coverage)
     ├── LegalPage/            # Light reading layout: Navbar + article + Footer
+    ├── Docs/                 # DocsShell: sidebar, breadcrumbs, "On this page"; guide body styles
     ├── Footer/               # Desk photo (public/img/desk-*) with app screen composited, CTA, links
     └── shared/BrandMark.tsx  # Scaffold logo mark
 ```
@@ -44,6 +47,15 @@ src/
 - `useReveal(ref, …)`: the server renders the **finished** state (crawlable, works without JS). On mount the client adds the `armed` class and resets `[data-to]` numbers to 0; when visible it adds `play`, counts numbers up once and runs `onPlay`. Reduced motion skips all of it.
 - Put transitions on the `.armed.play` state only, so arming is instant and never visible.
 - Staggered steps use `data-step="n"` → `--n`; delay is `calc(var(--base) + var(--n) * var(--gap))`.
+
+## Docs (guides)
+
+- **`content/docs/` is the single source of truth** for guides: markdown + frontmatter, screenshots in
+  each section's `img/`. Authoring rules: `content/docs/README.md`. Adding a guide needs no code change.
+- `scripts/sync-doc-media.mjs` (pre-dev/pre-build) copies images to `public/docs-media/` (gitignored).
+- Screenshots: `npm run docs:shots` (Playwright, from each guide's `shots` frontmatter) against a
+  demo business only; screenshots are public.
+- A broken `/docs/` link fails the build; a missing screenshot is left out with a warning.
 
 ## URLs
 
