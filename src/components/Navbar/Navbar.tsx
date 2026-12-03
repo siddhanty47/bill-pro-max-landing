@@ -7,9 +7,10 @@ import styles from "./Navbar.module.css";
 
 /**
  * Fixed header. Clear over the top of the hero, frosted once you scroll, and
- * light while a `[data-nav-theme="light"]` section sits under it.
+ * light while a `[data-nav-theme="light"]` section sits under it. Pass
+ * `theme="light"` on pages that start light.
  */
-export default function Navbar() {
+export default function Navbar({ theme = "dark" }: { theme?: "dark" | "light" }) {
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -45,14 +46,19 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav ref={navRef} className={styles.nav} aria-label="Main">
-      <a href="#top" className={styles.brand}>
+    <nav
+      ref={navRef}
+      // Light pages render the light header up front, so it never flashes dark on load.
+      className={`${styles.nav} ${theme === "light" ? styles.light : ""}`}
+      aria-label="Main"
+    >
+      <a href="/" className={styles.brand}>
         <span className={styles.mark}>
           <BrandMark />
         </span>
         Bill Pro Max
       </a>
-      <a href="#features" className={styles.link}>
+      <a href="/#features" className={styles.link}>
         Features
       </a>
       <a href={LOGIN_URL} className={styles.login}>
