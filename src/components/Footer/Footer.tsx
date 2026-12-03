@@ -12,6 +12,16 @@ const COLUMNS = [
     ],
   },
   {
+    label: "Guides",
+    links: [
+      { href: "/docs/getting-started/how-it-works/", text: "How it works" },
+      { href: "/docs/challans/delivery-and-return-challans/", text: "Challans" },
+      { href: "/docs/bills/generate-a-bill/", text: "Rent bills" },
+      { href: "/docs/gst/gst-on-scaffolding-rent/", text: "GST on rent" },
+      { href: "/docs/", text: "All guides" },
+    ],
+  },
+  {
     label: "Company",
     links: [
       { href: `mailto:${CONTACT_EMAIL}`, text: "Contact us" },

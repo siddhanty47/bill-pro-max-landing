@@ -31,3 +31,9 @@ docs/superpowers/
 
 # local feature worktrees
 .worktrees/
+
+# docs images, copied from content/docs/*/img by scripts/sync-doc-media.mjs
+/public/docs-media/
+
+# app login for scripts/capture-doc-screenshots.mjs
+/.auth/

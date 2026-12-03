@@ -61,6 +61,9 @@ export default function Navbar({ theme = "dark" }: { theme?: "dark" | "light" })
       <a href="/#features" className={styles.link}>
         Features
       </a>
+      <a href="/docs/" className={`${styles.link} ${styles.always}`}>
+        Guides
+      </a>
       <a href={LOGIN_URL} className={styles.login}>
         Log in
       </a>
