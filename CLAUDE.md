@@ -1,6 +1,9 @@
 # BillProMax Landing Page
 
-Static marketing/landing page. **Fully independent** — no API calls, no auth, no connection to the backend or frontend app.
+Static marketing/landing page. No API calls and no backend connection. The one link to the app is
+**Google One Tap** (`components/GoogleOneTap/`): it hands a Google ID token to the app's `/auth/one-tap`
+page (token in the URL fragment, raw nonce in the `bpm_onetap_nonce` cookie on `.billpromax.com`).
+Keep the cookie name in step with the frontend's `OneTapPage.tsx`.
 
 ## Tech
 
@@ -56,6 +59,12 @@ src/
 - Screenshots: `npm run docs:shots` (Playwright, from each guide's `shots` frontmatter) against a
   demo business only; screenshots are public.
 - A broken `/docs/` link fails the build; a missing screenshot is left out with a warning.
+
+## Environment (build time)
+
+- `NEXT_PUBLIC_GOOGLE_CLIENT_ID`: Google OAuth client from Supabase's Google provider. Unset = no One Tap.
+  The client's **Authorized JavaScript origins** must include `https://billpromax.com` (and `http://localhost:3000` for dev).
+- `NEXT_PUBLIC_APP_URL`: optional, defaults to `https://app.billpromax.com` (set `http://localhost:5174` locally).
 
 ## URLs
 

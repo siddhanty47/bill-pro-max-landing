@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Caveat, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import GoogleOneTap from "@/components/GoogleOneTap/GoogleOneTap";
 
 // Headlines only, all at 800: one static weight keeps the hero's LCP font small.
 const archivo = Archivo({
@@ -123,7 +124,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <GoogleOneTap />
+      </body>
     </html>
   );
 }
