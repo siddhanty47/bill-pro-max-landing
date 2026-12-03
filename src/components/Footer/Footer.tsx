@@ -1,4 +1,5 @@
 import BrandMark from "../shared/BrandMark";
+import DeviceMorph from "../DeviceMorph/DeviceMorph";
 import { APP_URL, CONTACT_EMAIL, LOGIN_URL, SIGNUP_URL } from "@/lib/site";
 import styles from "./Footer.module.css";
 
@@ -38,39 +39,23 @@ const COLUMNS = [
 ];
 
 /**
- * Closing call to action over a softly blurred photo of a desk with Bill Pro
- * Max open (photo: Clay Banks on Unsplash, app screen composited in), then the links.
+ * Phone-to-desktop scroll animation (DeviceMorph), the closing call to action, then the links.
  */
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.visual}>
-        <div className={styles.cta}>
-          <h2 className={styles.title}>Your whole yard, on one screen.</h2>
-          <p className={styles.lede}>
-            Challans, bills, stock and dues, kept in one place you can open from any desk or phone.
-          </p>
-          <a href={SIGNUP_URL} className="btn">
-            Start free
-          </a>
-        </div>
-        <picture className={styles.photo}>
-          <source
-            type="image/webp"
-            srcSet="/img/desk-1000.webp 1000w, /img/desk-2000.webp 2000w"
-            sizes="(max-width: 820px) 100vw, 70vw"
-          />
-          <img
-            src="/img/desk-2000.jpg"
-            srcSet="/img/desk-1000.jpg 1000w, /img/desk-2000.jpg 2000w"
-            sizes="(max-width: 820px) 100vw, 70vw"
-            width={2000}
-            height={1333}
-            alt="A desk at night with the Bill Pro Max dashboard open on the screen"
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
+      <div className={styles.morph}>
+        <DeviceMorph />
+      </div>
+      <div className={styles.cta}>
+        <h2 className={styles.title}>Your whole yard, on any screen.</h2>
+        <p className={styles.lede}>
+          Phone at the site, desktop at the office. Challans, bills, stock and dues, the same
+          everywhere.
+        </p>
+        <a href={SIGNUP_URL} className="btn">
+          Start free
+        </a>
       </div>
 
       <div className={styles.inner}>
@@ -101,7 +86,6 @@ export default function Footer() {
       </div>
       <div className={styles.bottom}>
         <span>&copy; 2026 Bill Pro Max. Made in India.</span>
-        <span>Desk photo: Clay Banks on Unsplash</span>
       </div>
     </footer>
   );
