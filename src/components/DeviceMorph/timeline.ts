@@ -106,8 +106,9 @@ export function frame(p: number, vw: number, vh: number): MorphFrame {
     "--base-w": px(monW * 0.3 * Math.max(0.001, standT)),
     "--base-h": px(baseH),
     "--stand-o": num(standT),
-    "--l1-o": num(seg(p, 0.22, 0.32) * (1 - seg(p, 0.52, 0.6))),
-    "--l1-y": px(lerp(14, 0, seg(p, 0.22, 0.32))),
+    // "In your pocket" is up from the first frame and leaves as the phone turns
+    "--l1-o": num(1 - seg(p, 0.52, 0.6)),
+    "--l1-y": px(0),
     "--l2-o": num(seg(p, 0.78, 0.88)),
     "--l2-y": px(lerp(14, 0, seg(p, 0.78, 0.88))),
     "--glow-o": num(0.4 + 0.6 * r),
