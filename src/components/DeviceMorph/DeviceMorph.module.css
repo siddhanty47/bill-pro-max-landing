@@ -3,7 +3,8 @@
 /* ===== Scroll version: tall section, sticky stage ===== */
 .morph {
   position: relative;
-  height: 520vh;
+  /* Pinned for 320vh of scroll (turn, morph, hold); the rise plays as the section scrolls in */
+  height: 420vh;
 }
 
 .stage {

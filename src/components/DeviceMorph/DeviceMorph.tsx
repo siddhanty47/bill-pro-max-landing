@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { REDUCED_MOTION_QUERY } from "@/lib/motion";
-import { frame } from "./timeline";
+import { PHASES, frame } from "./timeline";
 import { DesktopScreen, MobileScreen } from "./Screens";
 import styles from "./DeviceMorph.module.css";
 
@@ -46,11 +46,18 @@ export default function DeviceMorph({ mode = "scroll", duration = 4200 }: Props)
     let raf = 0;
     let running = false;
 
+    // The rise plays while the section scrolls into view (top edge from the bottom of the screen
+    // to the top), so the phone is full size the moment the stage pins; the pinned scroll then
+    // plays the rest (turn, morph, hold).
+    const [, riseEnd] = PHASES.rise;
     const progress = () => {
       if (!section) return 1;
       const rect = section.getBoundingClientRect();
-      const len = rect.height - window.innerHeight;
-      return len > 0 ? Math.min(1, Math.max(0, -rect.top / len)) : 1;
+      const vh = window.innerHeight;
+      if (rect.top > 0) return riseEnd * Math.min(1, Math.max(0, 1 - rect.top / vh));
+      const len = rect.height - vh;
+      if (len <= 0) return 1;
+      return riseEnd + (1 - riseEnd) * Math.min(1, -rect.top / len);
     };
 
     measure();
