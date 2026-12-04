@@ -81,13 +81,15 @@
 
 .colLabel {
   font: 600 14px var(--font-sans);
-  color: var(--text-secondary);
+  color: var(--text-strong);
   margin-bottom: 10px;
 }
 
 .col a {
   padding: 4px 0;
-  color: var(--text-strong);
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
 }
 
 .col a:hover {
