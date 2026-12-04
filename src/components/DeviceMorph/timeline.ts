@@ -4,6 +4,7 @@
  * (landing footer) and the timed version (app sign-in screens) share it.
  *
  *   0.00–0.36  phone, already on screen at 70% size and tipped back a little, pops up to full size
+ *              (scroll version: while the section scrolls into view, ending as the stage pins)
  *   0.40–0.60  phone turns to landscape
  *   0.62–0.86  landscape phone becomes a desktop monitor; the screen switches to the desktop app
  *   0.86–1.00  hold
