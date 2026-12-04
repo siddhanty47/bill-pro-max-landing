@@ -16,7 +16,10 @@ const COLUMNS = [
     label: "Guides",
     links: [
       { href: "/docs/getting-started/how-it-works/", text: "How it works" },
-      { href: "/docs/challans/delivery-and-return-challans/", text: "Challans" },
+      {
+        href: "/docs/challans/delivery-and-return-challans/",
+        text: "Challans",
+      },
       { href: "/docs/bills/generate-a-bill/", text: "Rent bills" },
       { href: "/docs/gst/gst-on-scaffolding-rent/", text: "GST on rent" },
       { href: "/docs/", text: "All guides" },
@@ -39,25 +42,43 @@ const COLUMNS = [
 ];
 
 /**
- * Phone-to-desktop scroll animation (DeviceMorph), the closing call to action, then the links.
+ * The links footer. On the home page (`showcase`) the phone-to-desktop scroll animation
+ * (DeviceMorph) and the closing call to action come first; guides and legal pages get links only.
  */
-export default function Footer() {
+export default function Footer({ showcase = false }: { showcase?: boolean }) {
   return (
-    <footer className={styles.footer}>
+    <footer
+      className={showcase ? styles.footer : `${styles.footer} ${styles.plain}`}
+    >
+      {showcase && <Showcase />}
+      <Links />
+    </footer>
+  );
+}
+
+function Showcase() {
+  return (
+    <>
       <div className={styles.morph}>
         <DeviceMorph />
       </div>
       <div className={styles.cta}>
         <h2 className={styles.title}>Your whole yard, on any screen.</h2>
         <p className={styles.lede}>
-          Phone at the site, desktop at the office. Challans, bills, stock and dues, the same
-          everywhere.
+          Phone at the site, desktop at the office. Challans, bills, stock and
+          dues, the same everywhere.
         </p>
         <a href={SIGNUP_URL} className="btn">
           Start free
         </a>
       </div>
+    </>
+  );
+}
 
+function Links() {
+  return (
+    <>
       <div className={styles.inner}>
         <div className={styles.brandCol}>
           <span className={styles.brand}>
@@ -67,7 +88,8 @@ export default function Footer() {
             Bill Pro Max
           </span>
           <p className={styles.tagline}>
-            Challans, bills, GST and dues for scaffolding and equipment rental businesses.
+            Challans, bills, GST and dues for scaffolding and equipment rental
+            businesses.
           </p>
           <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>
             {CONTACT_EMAIL}
@@ -87,6 +109,6 @@ export default function Footer() {
       <div className={styles.bottom}>
         <span>&copy; 2026 Bill Pro Max. Made in India.</span>
       </div>
-    </footer>
+    </>
   );
 }

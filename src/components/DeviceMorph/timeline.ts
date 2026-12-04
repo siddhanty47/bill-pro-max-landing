@@ -3,7 +3,7 @@
  * into CSS custom properties; DeviceMorph.module.css does the drawing. Pure, so the scroll version
  * (landing footer) and the timed version (app sign-in screens) share it.
  *
- *   0.00–0.36  phone rises from below, tipped back, and grows to full size
+ *   0.00–0.36  phone, already on screen at 70% size and tipped back a little, pops up to full size
  *   0.40–0.60  phone turns to landscape
  *   0.62–0.86  landscape phone becomes a desktop monitor; the screen switches to the desktop app
  *   0.86–1.00  hold
@@ -14,6 +14,9 @@ const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+
+/** The phone starts at this share of its full size (visible from the first frame), then pops to 1. */
+export const POP_FROM = 0.7;
 
 export const PHASES = { rise: [0, 0.36], turn: [0.4, 0.6], morph: [0.62, 0.86] } as const;
 
@@ -55,7 +58,7 @@ export function frame(p: number, vw: number, vh: number): MorphFrame {
     bezel = phBezel;
     radius = phRadius;
     rot = -90 * t;
-    scale = lerp(0.42, 1, r) * lerp(1, turnFit, t);
+    scale = lerp(POP_FROM, 1, r) * lerp(1, turnFit, t);
     mW = phW - 2 * phBezel;
     mH = phH - 2 * phBezel;
     mRot = 0;
@@ -80,8 +83,8 @@ export function frame(p: number, vw: number, vh: number): MorphFrame {
   const num = (n: number) => n.toFixed(4);
 
   return {
-    "--rig-y": px(lerp(vh * 0.85, 0, r) + lift),
-    "--tilt": `${lerp(26, 0, r).toFixed(2)}deg`,
+    "--rig-y": px(lerp(vh * 0.08, 0, r) + lift),
+    "--tilt": `${lerp(12, 0, r).toFixed(2)}deg`,
     "--rot": `${rot.toFixed(2)}deg`,
     "--scale": num(scale),
     "--dev-w": px(w),
@@ -103,8 +106,9 @@ export function frame(p: number, vw: number, vh: number): MorphFrame {
     "--base-w": px(monW * 0.3 * Math.max(0.001, standT)),
     "--base-h": px(baseH),
     "--stand-o": num(standT),
-    "--l1-o": num(seg(p, 0.22, 0.32) * (1 - seg(p, 0.52, 0.6))),
-    "--l1-y": px(lerp(14, 0, seg(p, 0.22, 0.32))),
+    // "In your pocket" is up from the first frame and leaves as the phone turns
+    "--l1-o": num(1 - seg(p, 0.52, 0.6)),
+    "--l1-y": px(0),
     "--l2-o": num(seg(p, 0.78, 0.88)),
     "--l2-y": px(lerp(14, 0, seg(p, 0.78, 0.88))),
     "--glow-o": num(0.4 + 0.6 * r),
