@@ -1,0 +1,68 @@
+/* The coins stack once on mount: each falls in from above, squashes on landing and settles.
+   BrandMark lists them in stacking order, so the nth coin waits n steps. */
+.animate rect {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: coin-drop 0.42s var(--ease-out) backwards;
+  animation-delay: calc(120ms + var(--coin, 0) * 70ms);
+}
+
+.animate rect:nth-child(2) {
+  --coin: 1;
+}
+
+.animate rect:nth-child(3) {
+  --coin: 2;
+}
+
+.animate rect:nth-child(4) {
+  --coin: 3;
+}
+
+.animate rect:nth-child(5) {
+  --coin: 4;
+}
+
+.animate rect:nth-child(6) {
+  --coin: 5;
+}
+
+.animate rect:nth-child(7) {
+  --coin: 6;
+}
+
+.animate rect:nth-child(8) {
+  --coin: 7;
+}
+
+.animate rect:nth-child(9) {
+  --coin: 8;
+}
+
+.animate rect:nth-child(10) {
+  --coin: 9;
+}
+
+@keyframes coin-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0) scaleY(0.8);
+  }
+  78% {
+    transform: translateY(-1px) scaleY(1.05);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Reduced motion: the finished stack straight away (no delayed, invisible coins). */
+@media (prefers-reduced-motion: reduce) {
+  .animate rect {
+    animation: none;
+  }
+}

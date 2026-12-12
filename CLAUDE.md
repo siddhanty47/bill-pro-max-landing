@@ -36,7 +36,7 @@ src/
     ├── Docs/                 # DocsShell: sidebar, breadcrumbs, "On this page"; guide body styles
     ├── DeviceMorph/          # Pinned scroll: phone rises, turns, becomes a desktop (timeline.ts → CSS vars)
     ├── Footer/               # Links; `showcase` (home only) adds DeviceMorph + closing CTA
-    └── shared/BrandMark.tsx  # Scaffold logo mark
+    └── shared/BrandMark.tsx  # Coin-stack logo mark (`animate`: coins stack once, navbar only)
 ```
 
 ## Design Rules
