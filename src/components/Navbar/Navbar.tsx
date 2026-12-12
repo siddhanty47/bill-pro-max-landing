@@ -54,7 +54,7 @@ export default function Navbar({ theme = "dark" }: { theme?: "dark" | "light" })
     >
       <a href="/" className={styles.brand}>
         <span className={styles.mark}>
-          <BrandMark />
+          <BrandMark animate />
         </span>
         Bill Pro Max
       </a>
