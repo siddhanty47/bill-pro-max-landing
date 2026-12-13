@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import GoogleOneTap from "@/components/GoogleOneTap/GoogleOneTap";
+import { STRUCTURED_DATA } from "@/lib/structuredData";
 
 // Fonts are self-hosted (src/app/fonts, Latin subset from Google Fonts, all SIL Open Font
 // License) so the build never fetches from Google: next/font/google broke on Vercel when Google
@@ -107,31 +108,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              {
-                "@context": "https://schema.org",
-                "@type": "Organization",
-                name: "Bill Pro Max",
-                url: "https://billpromax.com",
-                description:
-                  "Scaffolding rental management platform with automated billing, challan tracking, and business analytics.",
-              },
-              {
-                "@context": "https://schema.org",
-                "@type": "SoftwareApplication",
-                name: "Bill Pro Max",
-                applicationCategory: "BusinessApplication",
-                operatingSystem: "Web",
-                description:
-                  "Automated billing, challan tracking, PDF statements, client portals, and business analytics for scaffolding rental businesses.",
-                offers: {
-                  "@type": "Offer",
-                  price: "0",
-                  priceCurrency: "INR",
-                  description: "Free to start",
-                },
-              },
-            ]),
+            __html: JSON.stringify(STRUCTURED_DATA),
           }}
         />
       </head>

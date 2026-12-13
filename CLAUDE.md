@@ -21,11 +21,13 @@ src/
 │   ├── privacy/, terms/      # Legal pages (LegalPage shell); review with owner before changing meaning
 │   ├── docs/                 # /docs/, /docs/[section]/, /docs/[section]/[topic]/ — built from content/docs
 │   ├── sitemap.ts            # Every public URL (docs URLs come from content/docs)
+│   ├── llms.txt/route.ts     # /llms.txt for AI assistants: product summary + guide list from content/docs
 │   └── globals.css           # Tokens (dark + light band) + .btn, .btnGhost, .mono, .visuallyHidden
 ├── lib/
 │   ├── motion.ts             # countUp, formatNumber/formatINR, typeText, reduced-motion helpers
 │   ├── useReveal.ts          # One-time reveal on scroll-in (see Motion)
 │   ├── docs/                 # content.ts (reads content/docs), markdown.ts (figures, callouts, link check)
+│   ├── structuredData.ts     # schema.org JSON-LD (Organization, WebSite, SoftwareApplication) used by layout.tsx
 │   └── site.ts               # APP_URL, SIGNUP_URL (/register), LOGIN_URL, CONTACT_EMAIL
 └── components/
     ├── Navbar/               # Sticky; frosted dark, switches to light over [data-nav-theme="light"] sections
@@ -71,6 +73,11 @@ src/
 
 - `trailingSlash: true`: pages export as `out/<page>/index.html`. Link internal pages with a trailing slash (`/privacy/`) and home sections as `/#features` so links work from every page.
 - Share image: `public/og-image.png` (1200×630), referenced in `layout.tsx` metadata.
+
+## AI and search discoverability
+
+- `public/robots.txt` allows everyone and names the AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…) on purpose. Cloudflare's "Block AI bots" / managed robots.txt must stay off or it overrides this.
+- When product features change, update the "What it does" list in `llms.txt/route.ts` and `featureList` in `lib/structuredData.ts`. Only claim what the site shows.
 
 ## Styling
 
