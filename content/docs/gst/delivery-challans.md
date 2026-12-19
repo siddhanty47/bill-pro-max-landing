@@ -2,7 +2,7 @@
 title: Delivery challans under GST
 description: Why rental material moves on a delivery challan and not a tax invoice, what the challan must show, and when an e-way bill is needed.
 order: 2
-updated: 3 December 2026
+updated: 19 December 2026
 ---
 
 ## Why a challan, not an invoice
@@ -26,7 +26,9 @@ Rule 55 also asks for the challan to be made in **three copies**: the original f
 the duplicate for the transporter and the triplicate for you.
 
 Bill Pro Max numbers challans `D-<year>-NNNN` and `R-<year>-NNNN` and prints your GSTIN, the
-party's details, items and quantities, transport details, your challan terms and signatory.
+party's details, items with HSN code, quantity and unit, transport details, your challan terms and
+signatory. The HSN is the item's own code, or the **Default HSN** in business settings (730840,
+scaffolding equipment, unless you change it).
 
 ## E-way bill
 

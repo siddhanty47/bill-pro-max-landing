@@ -2,7 +2,7 @@
 title: GST on scaffolding rent
 description: Which GST applies to scaffolding hire, when to charge CGST + SGST or IGST, and how Bill Pro Max decides.
 order: 1
-updated: 3 December 2026
+updated: 19 December 2026
 ---
 
 ## It is a service
@@ -12,7 +12,9 @@ rental of equipment. The material comes back to you; you are charging for its us
 
 - **SAC:** rental services are under heading **9973** (leasing or rental services without
   operator). Pick the exact code with your CA. Construction equipment is usually **997313**;
-  some businesses use **997319** for other equipment.
+  some businesses use **997319** for other equipment. Bill Pro Max prints 997313 on new bills; the
+  owner can change it under **Billing** in business settings. A bill keeps the code it was issued
+  with.
 - **Rate:** scaffolding rent is generally billed at **18%** GST. Check the current rate for your
   code on CBIC's [rate finder](https://cbic-gst.gov.in/gst-goods-services-rates.html).
 - **Registration:** you need GST registration once your turnover crosses the threshold for your
