@@ -12,7 +12,8 @@ rental of equipment. The material comes back to you; you are charging for its us
 
 - **SAC:** rental services are under heading **9973** (leasing or rental services without
   operator). Pick the exact code with your CA. Construction equipment is usually **997313**;
-  some businesses use **997319** for other equipment. Bill Pro Max prints 997313 on new bills; the
+  some businesses use **997319** for other equipment. Bill Pro Max prints **995457**
+  (scaffolding services) on bills unless you change it; the
   owner can change it under **Billing** in business settings. A bill keeps the code it was issued
   with.
 - **Rate:** scaffolding rent is generally billed at **18%** GST. Check the current rate for your
