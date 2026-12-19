@@ -2,7 +2,7 @@
 title: Business settings
 description: Your GST details, default tax rates, billing cycle, payment terms and what prints on bills and challans.
 order: 3
-updated: 3 December 2026
+updated: 19 December 2026
 shots:
   - file: business-settings.png
     path: /business
@@ -26,6 +26,8 @@ bills read it from your GSTIN. The state code fills in from the GSTIN.
 | Default SGST / CGST / IGST (%) | Rates a new bill starts with. Most scaffolding rent is billed at 9% + 9%, or 18% IGST; see [GST on scaffolding rent](/docs/gst/gst-on-scaffolding-rent/). |
 | Payment due days | How many days after the bill date a bill becomes overdue. |
 | Credit-note deadline | The last day (default 30 November) to issue credit notes for the previous financial year. See [The credit note deadline](/docs/gst/credit-note-deadline/). |
+| SAC (rental service) | The service code printed on new bills, 997313 unless you change it. A bill keeps the code it was issued with. |
+| Default HSN (goods) | The goods code printed on challans for items without their own HSN, 730840 unless you change it. |
 
 ## Documents (PDF)
 
