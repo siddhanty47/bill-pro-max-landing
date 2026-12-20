@@ -14,8 +14,8 @@ Owners, managers and accountants can add, edit and delete purchases.
 
 1. Open **Purchases** in the sidebar and click **Add purchase**. You can also do this from a
    supplier's page.
-2. Pick the **Supplier**. The party needs the **Supplier** role; see
-   [Add a party](/docs/parties/add-a-party/).
+2. Pick the **Supplier**. New supplier? [Add the party](/docs/parties/add-a-party/) first. Any party
+   you buy from gets the **Supplier** role by itself.
 3. Enter the **Bill date** and the supplier's **Bill no.**
 4. Add each item with its **Quantity** and **Rate (₹)** before GST.
 5. Add **Other charges (₹)** such as cartage, then the **GST %** and **GST type**. Use **Round off
@@ -30,8 +30,8 @@ The same supplier's bill number can be entered only once in a financial year.
 
 Each supplier has one running account: bills add to it and payments reduce it, so a payment does
 not have to match a bill. To pay later, use
-[Record a payment](/docs/payments/record-a-payment/) with **Payable (to supplier)**. The supplier's
-page shows the balance as **We owe**.
+[Record a payment](/docs/payments/record-a-payment/) with **Paid out (to party)**. The supplier's page
+shows the balance as **We owe**.
 
 ## What counts as an expense
 

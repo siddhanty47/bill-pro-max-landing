@@ -16,8 +16,8 @@ shots:
 
 1. Open **Payments** in the sidebar and click **Record payment**. You can also do this from a
    party's page.
-2. **Payment type:** **Receivable (from client)** for money you receive, **Payable (to
-   supplier)** for money you pay.
+2. **Payment type:** **Received (from party)** for money you receive, **Paid out (to
+   party)** for money you pay.
 3. Pick the **Party** and, if it is for one site, the **Site**.
 4. Enter the **Amount (₹)** and **Date**, and pick the **Payment method**: Cash, Cheque, Bank
    transfer or Other. Add the cheque or UTR number in **Reference / transaction ID**.
