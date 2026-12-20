@@ -2,7 +2,7 @@
 title: Record a payment
 description: Record money received from a party (or paid to a supplier) against a bill or on account.
 order: 1
-updated: 3 December 2026
+updated: 20 December 2026
 shots:
   - file: payments.png
     path: /payments
@@ -25,6 +25,9 @@ shots:
 6. Save.
 
 ![The Record payment form](img/record-payment.png "Record payment")
+
+Bought material? Enter the supplier's bill first, so you can see what you owe:
+[Record a purchase](/docs/stock/record-a-purchase/).
 
 ## Against a bill or on account
 
