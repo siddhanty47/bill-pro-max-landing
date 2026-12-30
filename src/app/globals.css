@@ -11,6 +11,10 @@
   --soft: #eaf6f3;
   --tint: #d3eeea;
 
+  /* Frosted glass (header): the page shows through, blurred */
+  --glass: rgba(255, 255, 255, 0.64);
+  --glass-line: rgba(255, 255, 255, 0.7);
+
   /* Lines */
   --line: #d8ebe7;
   --line-strong: #b9cbc7;
