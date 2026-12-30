@@ -2,7 +2,7 @@
 title: How Bill Pro Max works
 description: The challan is the starting point. Everything else (stock, rent, bills and dues) is worked out from it.
 order: 1
-updated: 3 December 2026
+updated: 30 December 2026
 shots:
   - file: dashboard.png
     path: /
@@ -19,7 +19,8 @@ charges rent for every day it stays there.
 2. **Party and site.** Add each customer (a *party*) and the sites where your material goes.
    See [Add a party](/docs/parties/add-a-party/).
 3. **Agreement.** For each site, set the rent per day for each item and any cartage or loading
-   charges. See [Sites and agreements](/docs/parties/sites-and-agreements/).
+   charges. See [Sites and agreements](/docs/parties/sites-and-agreements/). Not agreed yet?
+   [Send a quotation](/docs/parties/quotations/) first.
 4. **Challans.** Make a delivery challan when material leaves the yard and a return challan
    when it comes back. You can also fill one in from a photo of a handwritten challan. See
    [Delivery and return challans](/docs/challans/delivery-and-return-challans/).
@@ -28,7 +29,9 @@ charges rent for every day it stays there.
 6. **Payments.** Record what each party pays. Their dues, statement and credit score update on
    their own. See [Record a payment](/docs/payments/record-a-payment/).
 
-![The dashboard with billed, collected, rent per day and stock on rent](img/dashboard.png "The dashboard: what you billed and collected this month, rent per day and stock out at sites")
+![The dashboard with last month's profit, billed, collected and cash kept](img/dashboard.png "The dashboard: last month's numbers at the top")
+
+See [Read the dashboard](/docs/reports/read-the-dashboard/) for what each number means.
 
 ## Words used in the app
 

@@ -27,11 +27,14 @@ Bill Pro Max is for businesses that hire out scaffolding (props, plates, pipes, 
 - **Challan photo scan**: photograph a handwritten challan; the party, site and every item are read, matched to your records and filled in for you to check.
 - **Rent billing**: rent is worked out by the day from every delivery and return. Monthly bills for every party in one go, with CGST + SGST or IGST, transport and damage charges.
 - **Frozen bills, credit and debit notes**: a sent bill never changes; corrections go on GST credit or debit notes. Financial year close.
-- **Payments and dues**: payments recorded against bills, outstanding and overdue amounts, automatic payment reminders.
+- **Payments and dues**: a payment pays the oldest dues by itself; outstanding and overdue amounts, automatic payment reminders.
+- **Deposits and expenses**: security deposits and advances held per site, expenses, and cash and bank account balances.
+- **Attendance and salary**: mark attendance, approve leave, and pay salaries worked out from pay policies.
+- **Reports**: GST sales register, receivables aging, material on rent and more, as PDF, CSV or Excel.
 - **Party credit score**: every party gets a score out of 100 from what they owe now and how they paid over the last 12 months (Good, Moderate, Bad or Worst).
 - **Customer statement links**: send a party a link to their own statement, so they see what they owe without calling.
-- **AI assistant**: ask about your business in plain words, by typing, voice or photo; answers come back as tables and cards.
-- **Quotations, agreements and rates**: per-party, per-site rate agreements.
+- **AI assistant**: ask about your business in plain words, by typing, voice or photo; it can also do the work, on many records at once, and asks before bigger changes.
+- **Quotations, agreements and rates**: send a quotation, then turn it into a per-site rate agreement.
 - **Also**: PDF bills, challans and statements; GSTIN lookup; inventory presets for scaffolding items; team roles (owner, manager, staff, accountant, viewer); full audit trail; employee records; business analytics dashboard; global search.
 
 ## Guides

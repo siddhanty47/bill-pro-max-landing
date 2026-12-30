@@ -2,11 +2,11 @@
 title: Record a purchase
 description: Enter a supplier's bill with all its items, add the pieces to stock and keep track of what you owe.
 order: 2
-updated: 20 December 2026
+updated: 30 December 2026
 ---
 
 When you buy material, enter the supplier's bill as a purchase. One entry adds the pieces to your
-stock, adds the bill to the supplier's account and counts it in your expenses.
+stock and adds the bill to the supplier's account.
 
 Owners, managers and accountants can add, edit and delete purchases.
 
@@ -33,16 +33,13 @@ not have to match a bill. To pay later, use
 [Record a payment](/docs/payments/record-a-payment/) with **Paid out (to party)**. The supplier's page
 shows the balance as **We owe**.
 
-## What counts as an expense
+## How it affects your profit
 
-The dashboard's **Expenses this month** adds up:
+On the dashboard, a purchase counts as new stock. Its cost is spread over 10 years in **Profit**,
+because the material keeps earning. The cash you pay shows in **Cash kept** in the month you pay it.
 
-- purchases, by bill date, with GST
-- money paid out to parties that have no purchases entered
-
-Once a supplier has a purchase, payments to them stop counting as expenses, because the bills
-already do. So enter a supplier's bills from one clear start date, such as 1 April. If you enter
-only some of their bills, your expenses will look lower than they are.
+Once a supplier has a purchase, payments to them are not counted as a cost again. So enter all of a
+supplier's bills from one clear start date, such as 1 April.
 
 ## Correct or delete a purchase
 

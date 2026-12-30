@@ -2,12 +2,12 @@
 title: Bill many sites at once
 description: Make the month's bills for all your running sites in one go.
 order: 2
-updated: 3 December 2026
+updated: 30 December 2026
 ---
 
 ## Steps
 
-1. On **Bills**, click **Bulk generate bills**.
+1. On **Bills**, choose **Bulk generate** under **Tools**.
 2. Set **Period start**, **Period end** and **Bill date**.
 3. Check the rates: **SGST (%)**, **CGST (%)**, **IGST (%)** and **Discount (%)**. They start from
    your business defaults.
@@ -21,3 +21,5 @@ the state code to the party or site first.
 
 The bills are made in the background, and you can see the progress. They all start as drafts.
 Check them, then send them. Tick several bills in the list to act on them together.
+
+To check that no site was missed, see [Find sites you haven't billed](/docs/bills/not-billed/).

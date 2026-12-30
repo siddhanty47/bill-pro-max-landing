@@ -2,7 +2,7 @@
 title: Edit, delete or cancel a challan
 description: Fix a mistake on a challan, delete a draft, or cancel a confirmed challan.
 order: 3
-updated: 3 December 2026
+updated: 30 December 2026
 ---
 
 ## A draft
@@ -20,8 +20,8 @@ Before saving, the app shows what the change does:
 - **No bill affected:** it just saves.
 - **A draft bill is affected:** the draft is updated to match.
 - **An issued bill is affected:** you are asked for a reason, and the app drafts a credit or
-  debit note for the difference, because an issued bill never changes. See
-  [Credit and debit notes](/docs/bills/credit-and-debit-notes/).
+  debit note for the difference, because an issued bill never changes. Only an owner or manager can
+  do this. See [Credit and debit notes](/docs/bills/credit-and-debit-notes/).
 - **The financial year is closed for that site:** the change is blocked. See
   [Year close](/docs/bills/year-close/).
 

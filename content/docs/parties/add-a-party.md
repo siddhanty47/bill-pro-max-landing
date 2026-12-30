@@ -2,7 +2,7 @@
 title: Add a party
 description: Add a customer or supplier with their GST details, first site and any balance from before.
 order: 1
-updated: 3 December 2026
+updated: 30 December 2026
 shots:
   - file: parties.png
     path: /parties
@@ -40,6 +40,7 @@ site. From here you can also:
 
 - **New site** and **New agreement**
 - **Record payment**
+- **Record deposit** (see [Security deposits and advances](/docs/payments/deposits-and-advances/))
 - **Download statement** (PDF)
 - **Share link**: a link where the party can see their own bills and dues. See
   [Share a statement link](/docs/payments/share-a-statement-link/).

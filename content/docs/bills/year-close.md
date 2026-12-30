@@ -1,7 +1,7 @@
 ---
 title: Year close
 description: See which sites are fully billed for a financial year. Closed years are locked so old bills stay right.
-order: 4
+order: 5
 updated: 3 December 2026
 shots:
   - file: year-close.png

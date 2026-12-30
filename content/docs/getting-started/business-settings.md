@@ -2,14 +2,14 @@
 title: Business settings
 description: Your GST details, default tax rates, billing cycle, payment terms and what prints on bills and challans.
 order: 3
-updated: 19 December 2026
+updated: 30 December 2026
 shots:
   - file: business-settings.png
     path: /business
 ---
 
-Open the business menu at the top of the app and click **Settings**. The page has three sections, each with its own
-**Edit** button.
+Open the business menu at the top of the app and click **Settings**. Only the owner can change them. Each section has
+its own **Edit** button.
 
 ![The business settings page](img/business-settings.png "Business settings: contact, billing and documents")
 
@@ -33,5 +33,11 @@ bills read it from your GSTIN. The state code fills in from the GSTIN.
 
 - **Invoice terms:** one per line. They print on bills and credit and debit notes.
 - **Challan terms:** one per line. They print on delivery and return challans.
+- **Quotation terms:** a new quotation starts with these.
 - **Signatory name** and **signatory title.** If you leave the title empty, it prints
   "Authorised Signatory".
+
+## Accounts and categories
+
+Your cash and bank accounts, and the categories for expenses and other income. See
+[Expenses, accounts and transfers](/docs/payments/expenses-and-accounts/).

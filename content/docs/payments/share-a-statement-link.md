@@ -1,8 +1,8 @@
 ---
 title: Share a statement link
 description: Send a party a link to see their own bills, payments, challans and dues, always up to date.
-order: 3
-updated: 3 December 2026
+order: 5
+updated: 30 December 2026
 ---
 
 Instead of sending a new statement every time a party asks, send them one link. It always
@@ -23,6 +23,7 @@ No login is needed. The link opens a read-only page with:
 - **Bills**, with credit and debit notes, each with a PDF
 - **Payments** and **Challans**
 - **Running items:** what is at their site right now
+- Any security deposit or advance you hold
 
 ## Stop a link
 
