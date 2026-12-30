@@ -1,8 +1,7 @@
 .page {
-  background: var(--light-bg);
-  color: var(--light-text);
-  color-scheme: light;
-  padding: 104px var(--gutter) clamp(64px, 8vw, 104px);
+  background: var(--page);
+  color: var(--ink);
+  padding: 48px var(--gutter) clamp(64px, 8vw, 104px);
 }
 
 .layout {
@@ -21,8 +20,8 @@
 /* ===== Sidebar ===== */
 .sidebar {
   position: sticky;
-  top: 88px;
-  max-height: calc(100vh - 112px);
+  top: 104px;
+  max-height: calc(100vh - 128px);
   overflow-y: auto;
   padding-right: 8px;
   scrollbar-width: thin;
@@ -37,7 +36,7 @@
 .navSection {
   display: block;
   font-weight: 600;
-  color: var(--light-heading);
+  color: var(--ink);
   margin-bottom: 6px;
 }
 
@@ -45,7 +44,7 @@
   list-style: none;
   display: grid;
   gap: 2px;
-  border-left: 1px solid var(--light-border);
+  border-left: 1px solid var(--line);
 }
 
 .nav li a {
@@ -53,20 +52,20 @@
   padding: 4px 0 4px 12px;
   margin-left: -1px;
   border-left: 2px solid transparent;
-  color: var(--light-secondary);
+  color: var(--text);
 }
 
 .nav a:hover {
-  color: var(--light-accent-text);
+  color: var(--brand);
 }
 
 .nav a[aria-current="page"] {
-  color: var(--light-accent-text);
+  color: var(--brand);
   font-weight: 600;
 }
 
 .nav li a[aria-current="page"] {
-  border-left-color: var(--light-accent);
+  border-left-color: var(--brand);
 }
 
 .mobileNav {
@@ -85,50 +84,50 @@
   flex-wrap: wrap;
   gap: 6px;
   font-size: 14px;
-  color: var(--light-secondary);
+  color: var(--text);
   margin-bottom: 14px;
 }
 
 .crumbs li + li::before {
   content: "/";
   margin-right: 6px;
-  color: var(--light-border-strong);
+  color: var(--line-strong);
 }
 
 .crumbs a:hover {
-  color: var(--light-accent-text);
+  color: var(--brand);
 }
 
 .title {
-  font: 800 clamp(32px, 4vw, 46px) / 1.06 var(--font-display);
-  letter-spacing: -0.025em;
-  color: var(--light-heading);
+  font: 400 clamp(32px, 4vw, 46px) / 1.06 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--ink);
   margin-bottom: 12px;
   text-wrap: balance;
 }
 
 .lede {
   font-size: 18px;
-  color: var(--light-text);
+  color: var(--ink);
   margin-bottom: 28px;
 }
 
 .meta {
   font-size: 14px;
-  color: var(--light-secondary);
+  color: var(--text);
   margin: -16px 0 28px;
 }
 
 /* ===== Aside: on this page ===== */
 .aside {
   position: sticky;
-  top: 88px;
+  top: 104px;
   font-size: 14px;
 }
 
 .asideTitle {
   font-weight: 600;
-  color: var(--light-heading);
+  color: var(--ink);
   margin-bottom: 8px;
 }
 
@@ -139,11 +138,11 @@
 }
 
 .toc a {
-  color: var(--light-secondary);
+  color: var(--text);
 }
 
 .toc a:hover {
-  color: var(--light-accent-text);
+  color: var(--brand);
 }
 
 /* ===== Lists of guides (home + section) ===== */
@@ -156,25 +155,25 @@
 .card {
   display: block;
   padding: 20px 22px;
-  background: var(--light-surface);
-  border: 1px solid var(--light-border);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
   transition: border-color var(--transition-fast);
 }
 
 .card:hover {
-  border-color: var(--light-accent);
+  border-color: var(--brand);
 }
 
 .cardTitle {
   font: 600 17px var(--font-sans);
-  color: var(--light-heading);
+  color: var(--ink);
   margin-bottom: 4px;
 }
 
 .cardBody {
   font-size: 14.5px;
-  color: var(--light-secondary);
+  color: var(--text);
 }
 
 .cardLinks {
@@ -186,7 +185,7 @@
 }
 
 .cardLinks a {
-  color: var(--light-accent-text);
+  color: var(--brand);
 }
 
 .cardLinks a:hover {
@@ -206,19 +205,19 @@
   gap: 16px;
   margin-top: 48px;
   padding-top: 24px;
-  border-top: 1px solid var(--light-border);
+  border-top: 1px solid var(--line);
 }
 
 .pager a {
   display: block;
   padding: 14px 16px;
-  border: 1px solid var(--light-border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  background: var(--light-surface);
+  background: var(--surface);
 }
 
 .pager a:hover {
-  border-color: var(--light-accent);
+  border-color: var(--brand);
 }
 
 .pagerNext {
@@ -229,22 +228,22 @@
 .pagerLabel {
   display: block;
   font-size: 13px;
-  color: var(--light-secondary);
+  color: var(--text);
 }
 
 .pagerTitle {
   font-weight: 600;
-  color: var(--light-heading);
+  color: var(--ink);
 }
 
 .help {
   margin-top: 32px;
   font-size: 15px;
-  color: var(--light-secondary);
+  color: var(--text);
 }
 
 .help a {
-  color: var(--light-accent-text);
+  color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -261,16 +260,14 @@
 
 .prose h2 {
   font: 600 23px / 1.3 var(--font-sans);
-  color: var(--light-heading);
+  color: var(--ink);
   margin-top: 44px;
-  scroll-margin-top: 96px;
 }
 
 .prose h3 {
   font: 600 18px / 1.35 var(--font-sans);
-  color: var(--light-heading);
+  color: var(--ink);
   margin-top: 28px;
-  scroll-margin-top: 96px;
 }
 
 .prose ul,
@@ -281,31 +278,31 @@
 }
 
 .prose li::marker {
-  color: var(--light-secondary);
+  color: var(--text);
 }
 
 .prose ol > li::marker {
   font-weight: 600;
-  color: var(--light-accent-text);
+  color: var(--brand);
 }
 
 .prose a {
-  color: var(--light-accent-text);
+  color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .prose strong {
-  color: var(--light-heading);
+  color: var(--ink);
   font-weight: 600;
 }
 
 .prose code {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.9em;
   padding: 1px 5px;
   border-radius: 4px;
-  background: var(--light-fill);
+  background: var(--soft);
 }
 
 .prose figure {
@@ -315,23 +312,23 @@
 .prose figure img {
   width: 100%;
   height: auto;
-  border: 1px solid var(--light-border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-window);
+  box-shadow: var(--shadow-image);
 }
 
 .prose figcaption {
   margin-top: 10px;
   font-size: 14px;
-  color: var(--light-secondary);
+  color: var(--text);
   text-align: center;
 }
 
 .prose :global(.table-wrap) {
   overflow-x: auto;
-  border: 1px solid var(--light-border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  background: var(--light-surface);
+  background: var(--surface);
 }
 
 .prose table {
@@ -344,14 +341,14 @@
 .prose td {
   text-align: left;
   padding: 10px 14px;
-  border-bottom: 1px solid var(--light-border);
+  border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
 
 .prose th {
   font-weight: 600;
-  color: var(--light-heading);
-  background: var(--light-fill);
+  color: var(--ink);
+  background: var(--soft);
 }
 
 .prose tr:last-child td {
@@ -362,17 +359,17 @@
 .prose :global(.callout) {
   padding: 14px 18px;
   border-radius: var(--radius-card);
-  border: 1px solid var(--light-border);
-  background: var(--light-surface);
+  border: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .prose :global(.callout-tip) {
   border-color: transparent;
-  background: var(--light-accent-muted);
+  background: var(--tint);
 }
 
 .prose :global(.callout-important) {
-  border-color: var(--status-warning);
+  border-color: var(--sun);
 }
 
 .prose :global(.callout) > * + * {
@@ -405,16 +402,16 @@
   .mobileNav {
     display: block;
     margin-bottom: 20px;
-    border: 1px solid var(--light-border);
+    border: 1px solid var(--line);
     border-radius: var(--radius-card);
-    background: var(--light-surface);
+    background: var(--surface);
   }
 
   .mobileNav summary {
     cursor: pointer;
     padding: 12px 16px;
     font-weight: 600;
-    color: var(--light-heading);
+    color: var(--ink);
   }
 
   .mobileNav .nav {

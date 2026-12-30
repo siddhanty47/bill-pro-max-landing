@@ -2,6 +2,9 @@ import Navbar from "@/components/Navbar/Navbar";
 import Hero from "@/components/Hero/Hero";
 import Features from "@/components/Features/Features";
 import AlsoIncluded from "@/components/AlsoIncluded/AlsoIncluded";
+import DeviceMorph from "@/components/DeviceMorph/DeviceMorph";
+import Faq from "@/components/Faq/Faq";
+import Closing from "@/components/Closing/Closing";
 import Footer from "@/components/Footer/Footer";
 
 export default function Home() {
@@ -12,8 +15,11 @@ export default function Home() {
         <Hero />
         <Features />
         <AlsoIncluded />
+        <DeviceMorph />
+        <Faq />
+        <Closing />
       </main>
-      <Footer showcase />
+      <Footer />
     </>
   );
 }

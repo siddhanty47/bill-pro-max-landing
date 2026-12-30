@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { REDUCED_MOTION_QUERY } from "@/lib/motion";
 import { PHASES, frame } from "./timeline";
-import { DesktopScreen, MobileScreen } from "./Screens";
+import { DesktopScreen, PhoneScreen } from "../AppScreens/AppScreens";
 import styles from "./DeviceMorph.module.css";
 
 type Props = {
@@ -130,7 +130,7 @@ export default function DeviceMorph({ mode = "scroll", duration = 4200 }: Props)
         <div className={styles.screen}>
           <div className={styles.island} />
           <div className={styles.mobile}>
-            <MobileScreen />
+            <PhoneScreen />
           </div>
           <div className={styles.desktop}>
             <DesktopScreen />
@@ -159,12 +159,12 @@ export default function DeviceMorph({ mode = "scroll", duration = 4200 }: Props)
       >
         <div className={styles.glow} />
         <p className={`${styles.line} ${styles.l1}`} aria-hidden="true">
-          In your pocket at the site.
-          <small>Make a challan from the yard on your phone.</small>
+          On your phone at the site.
+          <small>Make a challan from anywhere.</small>
         </p>
         <p className={`${styles.line} ${styles.l2}`} aria-hidden="true">
-          On your desk at the office.
-          <small>Same data, every device, live.</small>
+          On your computer at the office.
+          <small>The same data, always up to date.</small>
         </p>
         {device}
       </div>

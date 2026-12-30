@@ -1,50 +1,51 @@
 import { SIGNUP_URL } from "@/lib/site";
-import HeroDashboard from "./HeroDashboard";
+import { DesktopScreen, PhoneScreen } from "../AppScreens/AppScreens";
+import Icon from "../shared/Icon";
 import styles from "./Hero.module.css";
-
-/** Eight blurred challan and bill sheets drifting behind the hero. Placement lives in CSS (.p1–.p8). */
-const PAPERS = [
-  { id: "p1", bill: false },
-  { id: "p2", bill: true },
-  { id: "p3", bill: false },
-  { id: "p4", bill: true },
-  { id: "p5", bill: false },
-  { id: "p6", bill: false },
-  { id: "p7", bill: false },
-  { id: "p8", bill: true },
-] as const;
 
 export default function Hero() {
   return (
-    <section id="top" className={styles.hero}>
-      <div className={styles.papers} aria-hidden="true">
-        {PAPERS.map((p) => (
-          <span
-            key={p.id}
-            className={`${styles.paper} ${styles[p.id]} ${p.bill ? styles.bill : ""}`}
-          />
-        ))}
-      </div>
-      <div className={styles.glow} aria-hidden="true" />
-
+    <section className={styles.hero}>
       <div className={styles.copy}>
-        <h1 className={styles.title}>Every challan, bill and rupee. In one place.</h1>
+        <h1 className={styles.title}>
+          Rent, bills and stock. <span className="word">All in one app.</span>
+        </h1>
         <p className={styles.lede}>
-          Bill Pro Max turns your delivery and return challans into rent, GST bills and dues for
-          every site. No registers, no loose paper.
+          For scaffolding rental businesses. You make the challan. The app counts the rent and makes
+          the GST bill.
         </p>
-        <div className={styles.ctas}>
+        <div className={styles.actions}>
           <a href={SIGNUP_URL} className="btn">
             Start free
           </a>
           <a href="#features" className="btnGhost">
-            See how it works
+            See features
           </a>
         </div>
+        <p className={styles.note}>Works on phone and computer.</p>
       </div>
-
-      <div className={styles.stage}>
-        <HeroDashboard />
+      <div
+        className={styles.panel}
+        role="img"
+        aria-label="The Bill Pro Max dashboard on a computer and on a phone: profit, bills, money to collect and stock on rent"
+      >
+        <div className={styles.desktop}>
+          <DesktopScreen />
+        </div>
+        <div className={styles.phone}>
+          <div>
+            <PhoneScreen />
+          </div>
+        </div>
+        <div className={styles.paid}>
+          <span className={styles.tick}>
+            <Icon name="check" weight={2.4} />
+          </span>
+          <p>
+            <strong>₹86,400 received</strong>
+            Sharma Builders
+          </p>
+        </div>
       </div>
     </section>
   );

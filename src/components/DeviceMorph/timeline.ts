@@ -10,6 +10,8 @@
  *   0.86–1.00  hold
  */
 
+import { DESKTOP_H, DESKTOP_W, PHONE_W } from "../AppScreens/AppScreens";
+
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -20,11 +22,6 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 export const POP_FROM = 0.7;
 
 export const PHASES = { rise: [0, 0.36], turn: [0.4, 0.6], morph: [0.62, 0.86] } as const;
-
-/** Design size of the two app screens drawn inside the device. */
-export const MOBILE_W = 390;
-export const DESKTOP_W = 1280;
-export const DESKTOP_H = 800;
 
 export type MorphFrame = Record<`--${string}`, string>;
 
@@ -79,7 +76,7 @@ export function frame(p: number, vw: number, vh: number): MorphFrame {
 
   const sw = w - 2 * bezel;
   const sh = h - 2 * bezel;
-  const mScale = mW / MOBILE_W;
+  const mScale = mW / PHONE_W;
   const px = (n: number) => `${n.toFixed(2)}px`;
   const num = (n: number) => n.toFixed(4);
 

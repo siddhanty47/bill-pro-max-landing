@@ -9,7 +9,7 @@ Keep the cookie name in step with the frontend's `OneTapPage.tsx`.
 
 - Next.js 15 with App Router, static export (`next build` produces `out/`)
 - TypeScript, CSS modules. No animation or scroll library: CSS transitions/keyframes + small helpers in `lib/motion.ts`
-- Fonts self-hosted with `next/font/local` (`src/app/fonts/*.woff2`, Latin subset from Google Fonts, OFL; never `next/font/google`, which broke Vercel builds when Google served font URLs without an extension): Archivo 800 (headlines only), Inter (text), JetBrains Mono (numbers only, not preloaded), Caveat (handwritten challan in the scan mock, not preloaded)
+- Fonts self-hosted with `next/font/local` (`src/app/fonts/*.woff2`, subset from Google Fonts, OFL; never `next/font/google`, which broke Vercel builds when Google served font URLs without an extension): DM Serif Display 400 (headlines only), Figtree (everything else). The Figtree subset includes `₹`; keep it when re-subsetting
 
 ## Structure
 
@@ -17,42 +17,46 @@ Keep the cookie name in step with the frontend's `OneTapPage.tsx`.
 src/
 ├── app/
 │   ├── layout.tsx            # Fonts, metadata, JSON-LD
-│   ├── page.tsx              # Navbar → Hero → Features → AlsoIncluded → Footer
+│   ├── page.tsx              # Navbar → Hero → Features → AlsoIncluded → DeviceMorph → Faq → Closing → Footer
 │   ├── privacy/, terms/      # Legal pages (LegalPage shell); review with owner before changing meaning
 │   ├── docs/                 # /docs/, /docs/[section]/, /docs/[section]/[topic]/ — built from content/docs
 │   ├── sitemap.ts            # Every public URL (docs URLs come from content/docs)
 │   ├── llms.txt/route.ts     # /llms.txt for AI assistants: product summary + guide list from content/docs
-│   └── globals.css           # Tokens (dark + light band) + .btn, .btnGhost, .mono, .visuallyHidden
+│   └── globals.css           # Tokens + .btn, .btnSun, .btnGhost, .heading, .word
 ├── lib/
-│   ├── motion.ts             # countUp, formatNumber/formatINR, typeText, reduced-motion helpers
-│   ├── useReveal.ts          # One-time reveal on scroll-in (see Motion)
+│   ├── motion.ts             # Reduced-motion helpers
 │   ├── docs/                 # content.ts (reads content/docs), markdown.ts (figures, callouts, link check)
 │   ├── structuredData.ts     # schema.org JSON-LD (Organization, WebSite, SoftwareApplication) used by layout.tsx
 │   └── site.ts               # APP_URL, SIGNUP_URL (/register), LOGIN_URL, CONTACT_EMAIL
 └── components/
-    ├── Navbar/               # Sticky; frosted dark, switches to light over [data-nav-theme="light"] sections
-    ├── Hero/                 # Copy left, tilted HeroDashboard right; blurred papers drift behind
-    ├── Features/             # Light band, 4 alternating rows; mocks/*.tsx are the app-screen mockups
-    ├── AlsoIncluded/         # Crawlable list of smaller features (keeps SEO text coverage)
-    ├── LegalPage/            # Light reading layout: Navbar + article + Footer
-    ├── Docs/                 # DocsShell: sidebar, breadcrumbs, "On this page"; guide body styles
+    ├── Navbar/               # Floating white header, sticky
+    ├── Hero/                 # Copy left, deep green panel with the app right
+    ├── AppScreens/           # The one drawing of the app dashboard (desktop + phone); hero, tour and DeviceMorph share it
+    ├── Features/             # Feature tour: pills that play (FeatureTour), words in data.ts, FeaturePicture drawings
+    ├── AlsoIncluded/         # Smaller features
     ├── DeviceMorph/          # Pinned scroll: phone rises, turns, becomes a desktop (timeline.ts → CSS vars)
-    ├── Footer/               # Links; `showcase` (home only) adds DeviceMorph + closing CTA
+    ├── Faq/                  # Plain <details>; answers must match the app, terms and privacy policy
+    ├── Closing/              # Last call to action
+    ├── LegalPage/            # Reading layout: Navbar + article + Footer
+    ├── Docs/                 # DocsShell: sidebar, breadcrumbs, "On this page"; guide body styles
+    ├── Footer/               # Links, the same on every page
+    ├── shared/Icon.tsx       # Line icons
     └── shared/BrandMark.tsx  # Coin-stack logo mark (`animate`: coins stack once, navbar only)
 ```
 
 ## Design Rules
 
-- Calm and static: content is still; motion is either a one-time reveal on scroll-in or barely visible background drift. The only pinned, scroll-scrubbed section is the home footer's DeviceMorph (owner's choice; guides and legal pages get the plain links footer); don't add others.
-- Colours match the app (black base, `#00cc88` accent; light band uses `--light-*` tokens, green text on light is `--light-accent-text`). **No terminal styling**: no monospace body text, `[BRACKET]` buttons, `_` cursors, `//` labels or fake shell windows. Monospace is for numbers, amounts and document numbers only.
-- Avoid generic AI-landing tropes (pill "New" badges, gradient shimmer text, emoji icons, icon-card grids). One soft accent glow behind the hero is allowed; no other glow blobs. Visuals come from the trade: paper challans, realistic app screens, real photos.
-- App mockups are `role="img"` with an `aria-label`; text inside them is not headings.
+- **Simple words.** Readers may not be fluent in English or used to software: short sentences, everyday words, one idea each. "Know who has to pay you", not "Receivables visibility". Say what it does, not how clever it is.
+- One light theme for every page: white, deep green (`--deep`, `--brand`) and sunny yellow (`--sun`, always with `--sun-ink` text). Yellow marks one thing at a time (a tick, the current pill, the button on a green panel). Tokens only, from `globals.css`.
+- Large rounded panels, pill buttons, serif headlines with one coloured phrase (`.heading` + `.word`). No emoji icons, gradient text or fake shell windows.
+- App drawings are one `role="img"` with an `aria-label`, or `aria-hidden` when the text beside them says the same. When the app's dashboard changes, change `AppScreens`.
+- Tap targets at least 48px tall; body text 17px or larger.
 
 ## Motion
 
-- `useReveal(ref, …)`: the server renders the **finished** state (crawlable, works without JS). On mount the client adds the `armed` class and resets `[data-to]` numbers to 0; when visible it adds `play`, counts numbers up once and runs `onPlay`. Reduced motion skips all of it.
-- Put transitions on the `.armed.play` state only, so arming is instant and never visible.
-- Staggered steps use `data-step="n"` → `--n`; delay is `calc(var(--base) + var(--n) * var(--gap))`.
+- Two moving parts: the feature tour and DeviceMorph (the only pinned, scroll-scrubbed section; owner's choice, don't add others).
+- **All feature and FAQ text is in the static HTML**; hidden panels are hidden with CSS only. Never load text on click: search engines would miss it.
+- The tour's progress fill is a CSS animation whose end shows the next feature. It waits off screen, on hover and on keyboard focus, stops when someone picks a tab or presses pause, and never starts under reduced motion.
 
 ## Docs (guides)
 
@@ -81,7 +85,7 @@ src/
 
 ## Styling
 
-No inline `style={}` in JSX. Use CSS modules or `globals.css`. Data-driven values (bar heights, widths, positions) are fixed classes (`.b1–.b12`, `.s1–.s5`, `.p1–.p8`) or CSS custom properties (DeviceMorph sets its geometry with `style.setProperty` from `timeline.ts`).
+No inline `style={}` in JSX. Use CSS modules or `globals.css`. Data-driven values (bar heights, chart lines) are SVG attributes, or CSS custom properties (DeviceMorph sets its geometry with `style.setProperty` from `timeline.ts`).
 
 ## Regression Risks
 

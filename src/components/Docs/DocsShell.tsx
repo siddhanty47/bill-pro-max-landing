@@ -40,8 +40,8 @@ export default function DocsShell({ sections, current, crumbs, aside, children }
 
   return (
     <>
-      <Navbar theme="light" />
-      <div className={styles.page} data-nav-theme="light">
+      <Navbar />
+      <div className={styles.page}>
         <div className={styles.layout}>
           <aside className={styles.sidebar}>{nav}</aside>
           <main className={styles.main}>

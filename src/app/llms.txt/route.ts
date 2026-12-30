@@ -19,7 +19,7 @@ export function GET() {
 
 > Bill Pro Max is web software for scaffolding and construction equipment rental businesses in India. It turns delivery and return challans into day-wise rent, GST bills, stock levels and party dues, with an AI assistant and photo scanning of handwritten challans.
 
-Bill Pro Max is for businesses that hire out scaffolding (props, plates, pipes, couplers, ladders and similar material) to contractors and builders across many sites. It runs in the browser on desktop and mobile. It is free to start: sign up at ${SIGNUP_URL}.
+Bill Pro Max is for businesses that hire out scaffolding (props, plates, pipes, couplers, ladders and similar material) to contractors and builders across many sites. It runs in the browser on desktop and mobile. It works in the browser with no app store install, and is free to use today: sign up at ${SIGNUP_URL}.
 
 ## What it does
 
@@ -34,6 +34,7 @@ Bill Pro Max is for businesses that hire out scaffolding (props, plates, pipes, 
 - **Party credit score**: every party gets a score out of 100 from what they owe now and how they paid over the last 12 months (Good, Moderate, Bad or Worst).
 - **Customer statement links**: send a party a link to their own statement, so they see what they owe without calling.
 - **AI assistant**: ask about your business in plain words, by typing, voice or photo; it can also do the work, on many records at once, and asks before bigger changes.
+- **Site transfers and purchases**: move material between two sites, and record new stock bought from suppliers.
 - **Quotations, agreements and rates**: send a quotation, then turn it into a per-site rate agreement.
 - **Also**: PDF bills, challans and statements; GSTIN lookup; inventory presets for scaffolding items; team roles (owner, manager, staff, accountant, viewer); full audit trail; employee records; business analytics dashboard; global search.
 
