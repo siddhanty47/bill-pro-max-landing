@@ -1,0 +1,72 @@
+.section {
+  max-width: calc(860px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--section) var(--gutter);
+}
+
+.title {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.item {
+  border-bottom: 1.5px solid var(--tint);
+}
+
+.item summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 68px;
+  padding: 8px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.item summary::-webkit-details-marker {
+  display: none;
+}
+
+.item h3 {
+  font-size: clamp(18px, 1.6vw, 21px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.item p {
+  max-width: 64ch;
+  padding: 0 0 22px 48px;
+  font-size: 18px;
+}
+
+.item a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* Plus, or minus when open */
+.sign {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--ink);
+  background:
+    linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat,
+    var(--tint);
+  transition: background-color var(--transition-fast);
+}
+
+.item[open] .sign {
+  background:
+    linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+    var(--tint);
+}
+
+.item summary:hover .sign {
+  background-color: var(--sun);
+}

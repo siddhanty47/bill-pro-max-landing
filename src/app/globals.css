@@ -1,98 +1,76 @@
 /**
- * Global styles for the Bill Pro Max landing page.
- * Colours match bill-pro-max-frontend: dark base with the #00cc88 accent, and
- * the app's light theme (#00875a family) for the light feature band.
- * Type: Archivo (display) · Inter (text) · JetBrains Mono (numbers only) · Caveat (handwriting).
+ * Global styles for the Bill Pro Max website: one light theme, deep green with a sunny yellow.
+ * Type: DM Serif Display (headlines) · Figtree (everything else, numbers included).
  */
 
 /* ===== Design tokens ===== */
 :root {
-  /* Dark surfaces */
-  --bg-page: #070a09;
-  --bg-surface: #0e1311;
-  --bg-raised: rgba(255, 255, 255, 0.03);
+  /* Surfaces */
+  --page: #ffffff;
+  --surface: #ffffff;
+  --soft: #eaf6f3;
+  --tint: #d3eeea;
 
-  /* Dark hairlines */
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-default: rgba(255, 255, 255, 0.12);
-  --border-medium: rgba(255, 255, 255, 0.2);
+  /* Lines */
+  --line: #d8ebe7;
+  --line-strong: #b9cbc7;
 
-  /* Dark text */
-  --text-heading: #ffffff;
-  --text-strong: #e8ecea;
-  --text-primary: #c9d3cf;
-  --text-secondary: #98a6a0;
-  --text-faint: #7d8a84;
-  --text-on-accent: #00130c;
+  /* Text */
+  --ink: #0e2b29;
+  --text: #4a5c5a;
 
-  /* Accent (dark theme) */
-  --accent: #00cc88;
-  --accent-hover: #00e699;
-  --accent-muted: rgba(0, 204, 136, 0.12);
-  --accent-soft: rgba(0, 204, 136, 0.45);
+  /* Brand green. --word is for coloured words in large headlines only */
+  --brand: #00766f;
+  --word: #00877e;
 
-  /* Light band (the app's light theme) */
-  --light-bg: #f4f6f5;
-  --light-surface: #ffffff;
-  --light-raised: #fafbfa;
-  --light-heading: #0b0f0d;
-  --light-text: #2a2f2c;
-  --light-secondary: #5f6863;
-  --light-border: rgba(0, 0, 0, 0.08);
-  --light-border-strong: rgba(0, 0, 0, 0.12);
-  --light-fill: rgba(0, 0, 0, 0.03);
-  --light-accent: #00875a;
-  /* Accent for text on light: darker so links and chips pass AA contrast */
-  --light-accent-text: #00704b;
-  --light-accent-muted: rgba(0, 135, 90, 0.1);
+  /* Deep green panels */
+  --deep: #004c47;
+  --deep-hover: #00605a;
+  --on-deep: #ffffff;
 
-  /* Status */
-  --status-warning-text: #b45309;
-  --status-warning-bg: rgba(217, 119, 6, 0.1);
-  --status-warning: #d97706;
-  --status-danger-text: #c62828;
-  --status-danger-bg: rgba(220, 38, 38, 0.08);
-  --status-danger-dark-text: #ff8a80;
-  --status-danger-dark-bg: rgba(239, 83, 80, 0.14);
-  --status-info: #3b82c4;
+  /* Yellow highlight, always with its own dark text */
+  --sun: #ffd166;
+  --sun-hover: #ffc63d;
+  --sun-ink: #3d2c00;
 
-  /* Paper (illustrations only) */
-  --paper: #efe9da;
-  --paper-ink: #1d3a8a;
-  --paper-rule: #cfc5ad;
-  --paper-label: #6b6252;
-  --paper-desk: #d9d3c4;
-  --paper-sheet: #dfe5e1;
-  --paper-sheet-line: #a9b5af;
-  --paper-sheet-head: #9fb0a8;
-  --paper-sheet-bill: #00a874;
+  /* Status and chart colours (app drawings) */
+  --warn: #a15c00;
+  --warn-bg: #fff6e0;
+  --warn-line: #f3dca6;
+  --danger: #c2362b;
+  --chart-billed: #b9cbc7;
+  --chart-cost: #f0a49c;
+  --age-1: #4f8fd6;
+  --age-2: #86b4e6;
+  --age-3: #f5b73b;
+  --age-4: #e0645a;
 
   /* Typography (variables set by next/font in layout.tsx) */
-  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), "SF Mono", Menlo, monospace;
-  --font-hand: var(--font-caveat), cursive;
+  --font-display: var(--font-dm-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-figtree), system-ui, -apple-system, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Shape */
-  --radius-btn: 8px;
-  --radius-chip: 999px;
-  --radius-field: 8px;
-  --radius-card: 10px;
-  --radius-window: 14px;
-  --radius-panel: 16px;
+  --radius-pill: 999px;
+  --radius-card: 20px;
+  --radius-panel: 32px;
+  --radius-small: 12px;
 
   /* Shadows */
-  --shadow-window: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(11, 15, 13, 0.28);
+  --shadow-nav: 0 4px 22px rgba(14, 43, 41, 0.1);
+  --shadow-card: 0 26px 50px -22px rgba(0, 0, 0, 0.45);
+  --shadow-image: 0 18px 40px -24px rgba(14, 43, 41, 0.28);
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --transition-fast: 0.2s ease;
 
   /* Layout */
-  --container-max: 1240px;
-  --gutter: max(5vw, 16px);
+  --container-max: 1296px;
+  --gutter: max(16px, 5vw, calc((100vw - var(--container-max)) / 2));
+  --section: clamp(48px, 6vw, 84px);
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 /* ===== Reset ===== */
@@ -106,14 +84,16 @@
 
 html {
   scroll-behavior: smooth;
+  /* Room for the floating header when jumping to a section */
+  scroll-padding-top: 96px;
 }
 
 body {
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.55;
-  color: var(--text-primary);
-  background: var(--bg-page);
+  color: var(--text);
+  background: var(--page);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* clip (unlike hidden) doesn't turn body into a scroll container */
@@ -126,12 +106,12 @@ img {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--text-on-accent);
+  background: var(--sun);
+  color: var(--sun-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--brand);
   outline-offset: 3px;
 }
 
@@ -143,60 +123,61 @@ a {
 
 /* ===== Utilities ===== */
 
-/* Numbers, amounts and document numbers only */
-.mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+/* Section headline */
+.heading {
+  font: 400 clamp(36px, 4.2vw, 58px) / 1.08 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
 }
 
-/* Primary button */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 22px;
-  border-radius: var(--radius-btn);
-  background: var(--accent);
-  color: var(--text-on-accent);
-  font-weight: 700;
-  font-size: 16px;
-  transition:
-    transform 0.25s var(--ease-out),
-    background 0.2s;
+.word {
+  color: var(--word);
 }
 
-.btn:hover {
-  color: var(--text-on-accent);
-  background: var(--accent-hover);
-  transform: translateY(-2px);
-}
-
-/* Secondary (outline) button on dark */
+/* Primary button; .btnSun is the same button on a deep green panel */
+.btn,
+.btnSun,
 .btnGhost {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  padding: 0 22px;
-  border-radius: var(--radius-btn);
-  border: 1px solid var(--border-medium);
-  color: var(--text-heading);
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 17px;
+  white-space: nowrap;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.btn {
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+.btn:hover {
+  background: var(--deep-hover);
+}
+
+.btnSun {
+  background: var(--sun);
+  color: var(--sun-ink);
+}
+
+.btnSun:hover {
+  background: var(--sun-hover);
+}
+
+.btnGhost {
+  border: 1.5px solid var(--tint);
+  color: var(--ink);
   font-weight: 600;
-  font-size: 16px;
-  transition: border-color var(--transition-fast);
 }
 
 .btnGhost:hover {
-  color: var(--text-heading);
-  border-color: var(--accent);
-}
-
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  border-color: var(--brand);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,44 +1,9 @@
 .footer {
-  background: var(--bg-page);
-  padding: 0 var(--gutter) 40px;
+  background: var(--soft);
+  padding: 56px var(--gutter) 40px;
 }
 
-/* Guides and legal pages: links only, set off by a hairline */
-.plain {
-  padding-top: 56px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-/* ===== Phone-to-desktop animation + closing CTA ===== */
-.morph {
-  margin: 0 calc(-1 * var(--gutter));
-}
-
-.cta {
-  max-width: 620px;
-  margin: 0 auto 12vh;
-  text-align: center;
-}
-
-.title {
-  font: 800 clamp(30px, 4vw, 52px) / 1.04 var(--font-display);
-  letter-spacing: -0.025em;
-  color: var(--text-heading);
-  margin-bottom: 14px;
-  text-wrap: balance;
-}
-
-.lede {
-  font-size: 18px;
-  color: var(--text-primary);
-  max-width: 44ch;
-  margin: 0 auto 24px;
-}
-
-/* ===== Links ===== */
 .inner {
-  max-width: var(--container-max);
-  margin: 0 auto;
   display: grid;
   grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
   gap: 32px 24px;
@@ -48,30 +13,30 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 800 20px var(--font-display);
-  color: var(--text-heading);
+  font: 800 20px var(--font-sans);
+  color: var(--ink);
   margin-bottom: 6px;
 }
 
 .mark {
   display: inline-flex;
-  color: var(--accent);
+  color: var(--brand);
 }
 
 .tagline {
-  font-size: 14px;
-  color: var(--text-secondary);
+  font-size: 15px;
+  color: var(--text);
   max-width: 34ch;
   margin-bottom: 14px;
 }
 
 .email {
-  font-size: 14px;
-  color: var(--text-strong);
+  font-size: 15px;
+  color: var(--ink);
 }
 
 .email:hover {
-  color: var(--accent);
+  color: var(--brand);
 }
 
 .col {
@@ -80,33 +45,32 @@
 }
 
 .colLabel {
-  font: 600 14px var(--font-sans);
-  color: var(--text-strong);
+  font: 600 15px var(--font-sans);
+  color: var(--ink);
   margin-bottom: 10px;
 }
 
 .col a {
-  padding: 4px 0;
-  font-size: 14px;
-  color: var(--text-secondary);
+  padding: 7px 0;
+  font-size: 15px;
+  color: var(--text);
   transition: color 0.15s ease;
 }
 
 .col a:hover {
-  color: var(--accent);
+  color: var(--brand);
 }
 
 .bottom {
-  max-width: var(--container-max);
-  margin: 28px auto 0;
+  margin-top: 28px;
   padding-top: 18px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--line-strong);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 24px;
-  font-size: 14px;
-  color: var(--text-secondary);
+  font-size: 15px;
+  color: var(--text);
 }
 
 @media (max-width: 820px) {
@@ -116,11 +80,5 @@
 
   .brandCol {
     grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 480px) {
-  .inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

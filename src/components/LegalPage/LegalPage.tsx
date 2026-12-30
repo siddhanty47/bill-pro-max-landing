@@ -14,8 +14,8 @@ type Props = {
 export default function LegalPage({ title, updated, intro, children }: Props) {
   return (
     <>
-      <Navbar theme="light" />
-      <main className={styles.page} data-nav-theme="light">
+      <Navbar />
+      <main className={styles.page}>
         <article className={styles.article}>
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.updated}>Last updated {updated}</p>

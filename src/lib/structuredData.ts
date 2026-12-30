@@ -65,6 +65,8 @@ export const STRUCTURED_DATA = {
         "Quotations",
         "Attendance and salary",
         "Reports in PDF, CSV and Excel",
+        "Material transfer between sites",
+        "Supplier purchases",
         "Party credit score",
         "Customer statement links",
         "AI assistant",
