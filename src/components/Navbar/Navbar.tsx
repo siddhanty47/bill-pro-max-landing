@@ -22,7 +22,7 @@ export default function Navbar() {
         <a href="/docs/" className={styles.link}>
           Guides
         </a>
-        <a href={LOGIN_URL} className={styles.link}>
+        <a href={LOGIN_URL} className={`btn ${styles.login}`}>
           Log in
         </a>
       </nav>

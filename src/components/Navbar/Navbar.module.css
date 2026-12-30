@@ -12,7 +12,8 @@
   align-items: center;
   gap: clamp(16px, 2.2vw, 30px);
   min-height: 64px;
-  padding: 0 clamp(14px, 2vw, 28px);
+  /* Right edge follows the round Log in button */
+  padding: 0 8px 0 clamp(14px, 2vw, 28px);
   border-radius: 18px;
   background: var(--surface);
   box-shadow: var(--shadow-nav);
@@ -66,6 +67,13 @@
   color: var(--brand);
 }
 
+/* The global .btn, sized for the header */
+.nav .login {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+
 @media (max-width: 680px) {
   .wide {
     display: none;
@@ -82,7 +90,12 @@
     font-size: 17px;
   }
 
-  .link {
+  .link,
+  .nav .login {
     font-size: 15px;
+  }
+
+  .nav .login {
+    padding: 0 16px;
   }
 }
