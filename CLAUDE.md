@@ -29,7 +29,7 @@ src/
 │   ├── structuredData.ts     # schema.org JSON-LD (Organization, WebSite, SoftwareApplication) used by layout.tsx
 │   └── site.ts               # APP_URL, SIGNUP_URL (/register), LOGIN_URL, CONTACT_EMAIL
 └── components/
-    ├── Navbar/               # Floating white header, sticky
+    ├── Navbar/               # Floating frosted-glass header, sticky
     ├── Hero/                 # Copy left, deep green panel with the app right
     ├── AppScreens/           # The one drawing of the app dashboard (desktop + phone); hero, tour and DeviceMorph share it
     ├── Features/             # Feature tour: pills that play (FeatureTour), words in data.ts, FeaturePicture drawings
