@@ -1,27 +1,27 @@
 ---
 title: Record a payment
-description: Record money received from a party (or paid to a supplier) against a bill or on account.
+description: Record money received from a party or paid out. It pays their oldest dues by itself.
 order: 1
-updated: 20 December 2026
+updated: 30 December 2026
 shots:
   - file: payments.png
-    path: /payments
+    path: /transactions
   - file: record-payment.png
-    path: /payments
+    path: /transactions
     click: ["text=Record payment"]
     selector: "[role=dialog]"
 ---
 
 ## Steps
 
-1. Open **Payments** in the sidebar and click **Record payment**. You can also do this from a
+1. Open **Transactions** in the sidebar and click **Record payment**. You can also do this from a
    party's page.
 2. **Payment type:** **Received (from party)** for money you receive, **Paid out (to
    party)** for money you pay.
 3. Pick the **Party** and, if it is for one site, the **Site**.
-4. Enter the **Amount (₹)** and **Date**, and pick the **Payment method**: Cash, Cheque, Bank
-   transfer or Other. Add the cheque or UTR number in **Reference / transaction ID**.
-5. To pay a particular bill, choose it in **Link to bill (optional)**.
+4. Enter the **Amount (₹)** and **Date**, and pick the **Payment method** and the **Account** the
+   money went into. Add the cheque or UTR number in **Reference / transaction ID**.
+5. Check **Applies to**: it shows which dues this money will pay.
 6. Save.
 
 ![The Record payment form](img/record-payment.png "Record payment")
@@ -29,12 +29,20 @@ shots:
 Bought material? Enter the supplier's bill first, so you can see what you owe:
 [Record a purchase](/docs/stock/record-a-purchase/).
 
-## Against a bill or on account
+## Which dues it pays
 
-- **Linked to a bill:** the bill's balance goes down, and its status becomes **Partial** or **Paid**.
-- **Not linked:** the money is applied to the party's oldest dues first.
+- The money pays the **old balance first, then the oldest bills**. If you picked a site, that site's
+  dues come first.
+- To divide it yourself, click **Change split**.
+- To pay one bill only, open that bill and click **Record payment** there.
+- Anything extra is kept as **Left for later bills** and pays the next bill when you issue it.
 
-Either way, the party's outstanding, statement and [credit score](/docs/payments/party-credit-score/)
+You never mark a bill paid by hand. Bill status, the party's outstanding, statement and [credit score](/docs/payments/party-credit-score/)
 update at once.
 
-![The Payments page](img/payments.png "Payments: total received, total paid and net")
+## Not a normal payment?
+
+- Money to hold and give back later: [Security deposits and advances](/docs/payments/deposits-and-advances/).
+- Fuel, labour and other costs: [Expenses, accounts and transfers](/docs/payments/expenses-and-accounts/).
+
+![The Transactions page](img/payments.png "Transactions: all money in and out")

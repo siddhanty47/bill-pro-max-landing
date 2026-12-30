@@ -1,7 +1,7 @@
 ---
 title: Credit and debit notes
 description: Correct a bill that is already issued, the way GST expects, without changing the bill itself.
-order: 3
+order: 4
 updated: 3 December 2026
 shots:
   - file: notes.png

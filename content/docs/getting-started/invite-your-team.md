@@ -2,7 +2,7 @@
 title: Invite your team
 description: Give your manager, yard staff and accountant their own login, with only the access they need.
 order: 4
-updated: 3 December 2026
+updated: 30 December 2026
 shots:
   - file: team.png
     path: /team
@@ -24,10 +24,11 @@ business. Until then, they show under **Pending invitations**.
 | Role | Can do |
 |---|---|
 | Owner | Everything, including business settings, team and employees. |
-| Manager | Parties, sites, stock and challans; make bills and record payments; see reports. Sees employees but can't change them. |
+| Manager | Parties, sites, stock and challans; make bills and record payments; see reports; manage employees, attendance and salaries. Can't change business settings or invite people. |
 | Staff | Make and edit challans; see parties, stock and bills. Good for the yard. |
 | Accountant | Bills, notes and payments in full; see parties, stock, challans and reports. |
-| Viewer | See everything, change nothing. |
+| Viewer | See parties, stock, challans, bills, payments and reports. Can't change anything. |
+| Employee (own attendance only) | See only their own attendance and ask for leave. See [Attendance and salary](/docs/team/attendance-and-salary/). |
 
 > **Tip:** Give yard staff the **Staff** role. They can make challans on their phone without
 > seeing payments or changing rates.

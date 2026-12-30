@@ -2,7 +2,7 @@
 title: Generate a rent bill
 description: Make a bill for one site and period. Rent, transport and GST are worked out from the challans.
 order: 1
-updated: 3 December 2026
+updated: 30 December 2026
 shots:
   - file: bills.png
     path: /bills
@@ -16,7 +16,8 @@ shots:
 
 1. Open **Bills** in the sidebar and click **Generate bill**.
 2. Pick the **Party** and the **Agreement** (the site).
-3. Set **Period start** and **Period end**, for example 1 to 30 November, and the **Bill date**.
+3. Set **Period start** and **Period end**, for example 1 to 30 November. The
+   **Bill date** follows the period end; change it if you need to.
 4. Check **Tax mode**. It is picked from the site's state: **Intra-state (SGST + CGST)** or
    **Inter-state (IGST)**. The rates start from your business defaults.
 5. Add a **Discount rate (%)** or **Notes** if you need them.
@@ -28,7 +29,7 @@ shots:
 
 - **Line items:** for each item, pieces × days × rent per day. See
   [How rent is counted](/docs/parties/sites-and-agreements/#how-rent-is-counted).
-- **Transportation:** cartage, loading and unloading from the period's challans.
+- **Transportation:** cartage, loading, unloading and other charges from the period's challans.
 - **Damage items:** damaged or short pieces from return challans.
 - **Summary:** subtotal, discount, CGST and SGST (or IGST), total, paid and balance due.
 
@@ -37,8 +38,9 @@ and a running number for the year.
 
 ## Draft, then issue
 
-While a bill is a **Draft**, it follows the data: if a challan changes, the draft updates. When
-you're happy with it:
+While a bill is a **Draft**, it can still change. If it says **Out of date**, a challan or rate changed
+after it was made: open it and click **Refresh**. To update all of them, use **Refresh out-of-date
+bills** under **Tools** on the Bills page. When you're happy with a bill:
 
 - **Send email**: emails the bill to the party, or
 - **Mark as sent**: if you handed it over yourself.

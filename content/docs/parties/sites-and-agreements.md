@@ -1,8 +1,8 @@
 ---
 title: Sites and agreements
-description: Set the rent per day for each item at a site, plus cartage, loading and payment terms.
+description: Set the rent per day for each item at a site, plus damage rates, cartage and payment terms.
 order: 2
-updated: 3 December 2026
+updated: 30 December 2026
 shots:
   - file: agreements.png
     path: /agreements
@@ -16,10 +16,12 @@ An **agreement** holds the rates for one site. Challans and bills for that site 
 2. Pick the **Site** and the **Start date**. Leave **End date** empty while the site is running.
 3. Choose the **Billing cycle** and **Payment due (days)**.
 4. Under **Categories** and **Selected items**, pick the items going to this site and enter the
-   **rent per day** for each.
+   **Rate/day (₹)** for each. Add a **Damage rate (₹)** and **Short rate (₹)** to charge for broken
+   and missing pieces.
 5. If material is already at the site from before, enter it as **Opening stock** for each item.
 6. Add charges if you use them: **Delivery cartage (₹)**, **Return cartage (₹)**, **Loading
    charge (₹)**, **Unloading charge (₹)** and **Security deposit (₹)**.
+   Tick **Received now** if the party has already paid the deposit.
 7. Save.
 
 ![The Agreements list](img/agreements.png "Agreements: one per site and rate period")
@@ -40,3 +42,5 @@ GST.
 ## Next
 
 - [Change rates](/docs/parties/change-rates/) when the rent changes in the middle of a job.
+- [Send a quotation](/docs/parties/quotations/) if the party hasn't agreed the rates yet.
+- [Close a site](/docs/parties/close-a-site/) when the party won't pay or the material won't come back.

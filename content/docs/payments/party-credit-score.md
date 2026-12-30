@@ -1,7 +1,7 @@
 ---
 title: Party credit score
 description: A score out of 100 for how well each party pays, so you know whom to give more material on credit.
-order: 2
+order: 4
 updated: 3 December 2026
 ---
 
