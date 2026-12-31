@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of use"
-      updated="3 December 2026"
+      updated="31 December 2026"
       intro="These terms are the agreement between you and Bill Pro Max when you use the app at app.billpromax.com. By creating an account or using the app, you agree to them."
     >
       <h2>Your account</h2>
@@ -41,8 +41,9 @@ export default function TermsPage() {
       <h2>AI features</h2>
       <p>
         The challan photo scan and the assistant use AI. They can misread handwriting or get an answer
-        wrong, so the app always shows the result for you to review before anything is saved. Do not rely
-        on an AI answer without checking it.
+        wrong. Scanned challans are shown to you before they are saved. The assistant can make small
+        changes you ask for right away and shows you what it changed; it asks you first for bigger ones,
+        such as money, stock or bills. Please check its work.
       </p>
 
       <h2>Acceptable use</h2>
@@ -63,8 +64,8 @@ export default function TermsPage() {
 
       <h2>Availability</h2>
       <p>
-        We work to keep the app running and your data backed up, but we cannot promise it will never be
-        unavailable or free of errors. We may change or remove features; if a change removes something
+        We work to keep the app running, but we cannot promise it will never be unavailable or free of
+        errors. We may change or remove features; if a change removes something
         important, we will give notice where we can.
       </p>
 
