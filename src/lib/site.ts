@@ -8,6 +8,10 @@ export const CONTACT_PHONE_HREF = `tel:${CONTACT_PHONE.replace(/ /g, "")}`;
 /** Opens a chat with the same number, first line filled in */
 export const WHATSAPP_URL = `https://wa.me/${CONTACT_PHONE.replace(/\D/g, "")}?text=${encodeURIComponent("Hi, I have a question about Bill Pro Max.")}`;
 export const CONTACT_CITY = "Greater Noida, Uttar Pradesh";
+/** Privacy requests and security reports; also in public/.well-known/security.txt. */
+export const PRIVACY_EMAIL = "privacy@billpromax.com";
+/** Who runs Bill Pro Max, as named in the legal pages. */
+export const OWNER_NAME = "Siddhant Yadav";
 
 export const SITE_URL = "https://billpromax.com";
 

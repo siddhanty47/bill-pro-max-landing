@@ -1,0 +1,5 @@
+Contact: mailto:privacy@billpromax.com
+Expires: 2027-12-31T18:30:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://billpromax.com/.well-known/security.txt
+Policy: https://billpromax.com/security/

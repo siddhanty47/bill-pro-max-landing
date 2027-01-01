@@ -34,7 +34,12 @@ const QUESTIONS: ReadonlyArray<{ q: string; a: ReactNode }> = [
   },
   {
     q: "Is my data safe?",
-    a: "Yes. Your data is private to your business. Only people you invite can see it.",
+    a: (
+      <>
+        Each business&apos;s data is kept separate. Only people you invite can open your business. We
+        back it up every day. See <a href="/security/">how we protect it</a>.
+      </>
+    ),
   },
   {
     q: "I need help. What do I do?",

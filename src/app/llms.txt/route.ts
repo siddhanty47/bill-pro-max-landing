@@ -50,6 +50,7 @@ ${guides}
 - Location: ${CONTACT_CITY}, India
 - [Privacy policy](${SITE_URL}/privacy/)
 - [Terms of service](${SITE_URL}/terms/)
+- [Security](${SITE_URL}/security/)
 `;
 
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

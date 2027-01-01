@@ -2,7 +2,7 @@
 title: Business settings
 description: Your GST details, default tax rates, billing cycle, payment terms and what prints on bills and challans.
 order: 3
-updated: 30 December 2026
+updated: 1 January 2027
 shots:
   - file: business-settings.png
     path: /business
@@ -41,3 +41,13 @@ bills read it from your GSTIN. The state code fills in from the GSTIN.
 
 Your cash and bank accounts, and the categories for expenses and other income. See
 [Expenses, accounts and transfers](/docs/payments/expenses-and-accounts/).
+
+## Delete the business
+
+Only the owner can do this. Click **Delete business** at the bottom of the page, type the business
+name and confirm. Your team can't open it any more, and share links stop working.
+
+Changed your mind? Open your **Profile** and click **Restore** within 30 days. After 30 days, all its
+records are deleted for good.
+
+> **Important:** Download the bills and reports you need for your tax records before you delete.
