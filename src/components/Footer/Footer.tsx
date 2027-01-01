@@ -73,7 +73,7 @@ export default function Footer() {
         ))}
       </div>
       <div className={styles.bottom}>
-        <span>&copy; 2027 Bill Pro Max. Made in Noida, India.</span>
+        <span>&copy; 2027 Bill Pro Max. Made in Greater Noida, India.</span>
         <a
           href={WHATSAPP_URL}
           target="_blank"

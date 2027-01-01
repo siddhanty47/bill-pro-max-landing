@@ -7,7 +7,7 @@ export const CONTACT_PHONE = "+91 85294 18525";
 export const CONTACT_PHONE_HREF = `tel:${CONTACT_PHONE.replace(/ /g, "")}`;
 /** Opens a chat with the same number, first line filled in */
 export const WHATSAPP_URL = `https://wa.me/${CONTACT_PHONE.replace(/\D/g, "")}?text=${encodeURIComponent("Hi, I have a question about Bill Pro Max.")}`;
-export const CONTACT_CITY = "Noida, Uttar Pradesh";
+export const CONTACT_CITY = "Greater Noida, Uttar Pradesh";
 
 export const SITE_URL = "https://billpromax.com";
 
