@@ -92,7 +92,7 @@ export default function TermsPage() {
       <h2>Law and disputes</h2>
       <p>
         These terms are governed by the laws of India. Please write to us first so we can try to sort out
-        any problem; if we cannot, the courts of Pune, Maharashtra will have jurisdiction.
+        any problem; if we cannot, the courts of Gautam Buddha Nagar, Uttar Pradesh will have jurisdiction.
       </p>
 
       <h2>Changes to these terms</h2>
