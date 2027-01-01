@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage/LegalPage";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, OWNER_NAME, PRIVACY_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of use | Bill Pro Max",
@@ -13,21 +13,25 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of use"
-      updated="31 December 2026"
-      intro="These terms are the agreement between you and Bill Pro Max when you use the app at app.billpromax.com. By creating an account or using the app, you agree to them."
+      updated="1 January 2027"
+      intro={`These terms are the agreement between you and ${OWNER_NAME}, who runs Bill Pro Max ("we"), when you use the app at app.billpromax.com. By creating an account or using the app, you agree to them.`}
     >
       <h2>Your account</h2>
       <ul>
         <li>Give correct details when you sign up and keep your sign-in private. You are responsible for what happens under your account.</li>
         <li>The person who creates a business in the app is its owner and decides who else gets access and with which role.</li>
-        <li>Tell us at once at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> if you think someone else is using your account.</li>
+        <li>Tell us at once at <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a> if you think someone else is using your account.</li>
       </ul>
 
       <h2>Your data</h2>
       <p>
         The records you enter (parties, challans, bills, payments and the rest) belong to you. You give
         us permission to store and process them only to run the service for you, as described in our{" "}
-        <a href="/privacy/">privacy policy</a>. You can ask for an export or for deletion at any time.
+        <a href="/privacy/">privacy policy</a>. You can download
+        reports in the app, ask us for a copy, or delete your business at any time.
+      </p>
+      <p>
+        You are responsible for having the right to keep the details of your clients and employees here.
       </p>
 
       <h2>Bills, GST and your responsibility</h2>
@@ -50,9 +54,9 @@ export default function TermsPage() {
       <p>Do not use Bill Pro Max to:</p>
       <ul>
         <li>break any law, or store records you have no right to hold;</li>
-        <li>try to reach another business&apos;s data, or test, probe or overload the service;</li>
+        <li>try to reach another business&apos;s data, or test, probe or overload the service, except as our <a href="/security/">security page</a> allows;</li>
         <li>copy, resell or reverse engineer the app;</li>
-        <li>send spam or misleading messages through the email, WhatsApp or share-link features.</li>
+        <li>send spam or misleading messages through the email or share-link features.</li>
       </ul>
       <p>We may suspend an account that breaks these rules, and we will tell you why unless the law prevents it.</p>
 
@@ -78,7 +82,9 @@ export default function TermsPage() {
 
       <h2>Closing your account</h2>
       <p>
-        You can stop using the app at any time and ask us to delete your account. We may close accounts
+        You can stop using the app at any time. The owner can delete a business in its settings and
+        restore it for 30 days; after that it is deleted for good. To delete your account, write to{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We may close accounts
         that break these terms or stay inactive for a long time, after giving notice by email.
       </p>
 

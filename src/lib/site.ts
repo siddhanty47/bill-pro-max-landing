@@ -3,6 +3,10 @@ export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.billproma
 export const SIGNUP_URL = `${APP_URL}/register`;
 export const LOGIN_URL = `${APP_URL}/login`;
 export const CONTACT_EMAIL = "billpromax.v2@gmail.com";
+/** Privacy requests and security reports; also in public/.well-known/security.txt. */
+export const PRIVACY_EMAIL = "privacy@billpromax.com";
+/** Who runs Bill Pro Max, as named in the legal pages. */
+export const OWNER_NAME = "Siddhant Yadav";
 
 export const SITE_URL = "https://billpromax.com";
 

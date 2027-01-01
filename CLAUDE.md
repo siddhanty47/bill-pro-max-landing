@@ -18,7 +18,7 @@ src/
 ├── app/
 │   ├── layout.tsx            # Fonts, metadata, JSON-LD
 │   ├── page.tsx              # Navbar → Hero → Features → AlsoIncluded → DeviceMorph → Faq → Closing → Footer
-│   ├── privacy/, terms/      # Legal pages (LegalPage shell); review with owner before changing meaning
+│   ├── privacy/, terms/, security/  # Legal pages (LegalPage shell); review with owner before changing meaning
 │   ├── docs/                 # /docs/, /docs/[section]/, /docs/[section]/[topic]/ — built from content/docs
 │   ├── sitemap.ts            # Every public URL (docs URLs come from content/docs)
 │   ├── llms.txt/route.ts     # /llms.txt for AI assistants: product summary + guide list from content/docs
@@ -27,7 +27,7 @@ src/
 │   ├── motion.ts             # Reduced-motion helpers
 │   ├── docs/                 # content.ts (reads content/docs), markdown.ts (figures, callouts, link check)
 │   ├── structuredData.ts     # schema.org JSON-LD (Organization, WebSite, SoftwareApplication) used by layout.tsx
-│   └── site.ts               # APP_URL, SIGNUP_URL (/register), LOGIN_URL, CONTACT_EMAIL
+│   └── site.ts               # APP_URL, SIGNUP_URL (/register), LOGIN_URL, CONTACT_EMAIL, PRIVACY_EMAIL, OWNER_NAME
 └── components/
     ├── Navbar/               # Floating frosted-glass header, sticky
     ├── Hero/                 # Copy left, deep green panel with the app right
