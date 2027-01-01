@@ -24,7 +24,7 @@ export const STRUCTURED_DATA = {
       email: CONTACT_EMAIL,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Noida",
+        addressLocality: "Greater Noida",
         addressRegion: "Uttar Pradesh",
         addressCountry: "IN",
       },
