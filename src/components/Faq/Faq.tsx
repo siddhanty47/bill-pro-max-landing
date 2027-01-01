@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/site";
 import styles from "./Faq.module.css";
 
 /** Answers must stay true to the app, the terms and the privacy policy. */
@@ -40,7 +40,11 @@ const QUESTIONS: ReadonlyArray<{ q: string; a: ReactNode }> = [
     q: "I need help. What do I do?",
     a: (
       <>
-        Read our <a href="/docs/">simple guides</a>, or write to us at{" "}
+        Read our <a href="/docs/">simple guides</a>, message us on{" "}
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+        , or write to{" "}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </>
     ),

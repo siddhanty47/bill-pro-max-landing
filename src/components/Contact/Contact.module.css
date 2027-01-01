@@ -1,0 +1,67 @@
+.section {
+  padding: 0 var(--gutter) var(--section);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(28px, 5vw, 72px);
+  border-radius: var(--radius-panel);
+  background: var(--soft);
+}
+
+.lead {
+  max-width: 34ch;
+  margin: 14px 0 26px;
+  font-size: 19px;
+}
+
+.chat {
+  gap: 10px;
+}
+
+.details > div {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.details > div:last-child {
+  border-bottom: 0;
+}
+
+.details dt {
+  font-size: 15px;
+}
+
+.details dd {
+  font-size: clamp(18px, 1.6vw, 21px);
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* Tall enough to tap, without moving the lines apart */
+.details a {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+}
+
+.details a:hover {
+  color: var(--brand);
+}
+
+@media (max-width: 820px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .chat {
+    width: 100%;
+    justify-content: center;
+  }
+}

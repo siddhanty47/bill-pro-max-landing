@@ -66,11 +66,31 @@
   padding-top: 18px;
   border-top: 1px solid var(--line-strong);
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
   font-size: 15px;
   color: var(--text);
+}
+
+.social {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  /* The glyph, not its tap area, lines up with the page edge */
+  margin-right: -13px;
+  border-radius: var(--radius-pill);
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.social:hover {
+  background: var(--tint);
+  color: var(--brand);
 }
 
 @media (max-width: 820px) {
