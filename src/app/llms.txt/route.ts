@@ -1,5 +1,5 @@
 import { getSections } from "@/lib/docs/content";
-import { CONTACT_EMAIL, SIGNUP_URL, SITE_URL } from "@/lib/site";
+import { CONTACT_CITY, CONTACT_EMAIL, CONTACT_PHONE, SIGNUP_URL, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -46,7 +46,8 @@ ${guides}
 
 - Website: ${SITE_URL}
 - Sign up: ${SIGNUP_URL}
-- Contact: ${CONTACT_EMAIL}
+- Contact: ${CONTACT_EMAIL}, phone and WhatsApp ${CONTACT_PHONE}
+- Location: ${CONTACT_CITY}, India
 - [Privacy policy](${SITE_URL}/privacy/)
 - [Terms of service](${SITE_URL}/terms/)
 `;

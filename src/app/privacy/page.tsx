@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage/LegalPage";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_CITY, CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy policy | Bill Pro Max",
@@ -13,15 +13,15 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="3 December 2026"
+      updated="1 January 2027"
       intro="Bill Pro Max keeps the records of your rental business: parties, sites, stock, challans, bills and payments. This page explains what we collect, why we need it, who helps us run the service and what you can ask us to do with your data."
     >
       <h2>Who we are</h2>
       <p>
         Bill Pro Max is a web app for scaffolding and equipment rental businesses in India, available at
-        app.billpromax.com. In this policy, &quot;we&quot; means the team that runs Bill Pro Max and
+        app.billpromax.com. We are in {CONTACT_CITY}, India. In this policy, &quot;we&quot; means the team that runs Bill Pro Max and
         &quot;you&quot; means the person or business using it. For any privacy question, write to{" "}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or call {CONTACT_PHONE}.
       </p>
 
       <h2>What we collect</h2>
@@ -41,6 +41,10 @@ export default function PrivacyPage() {
           you want the app to read.
         </li>
         <li>
+          <strong>WhatsApp, if you connect it:</strong> your WhatsApp number, profile name and account
+          id, and the messages, photos and voice notes you send us there.
+        </li>
+        <li>
           <strong>Usage and device data:</strong> basic logs such as IP address, browser, pages
           requested and errors. We use them to keep the service secure and working.
         </li>
@@ -51,6 +55,7 @@ export default function PrivacyPage() {
       <ul>
         <li>To run the app: sign you in, store your records, calculate rent and GST, and make bills, statements and PDFs.</li>
         <li>To send what you ask us to send, such as invitations, bills or statements by email or WhatsApp.</li>
+        <li>To answer you on WhatsApp and send the alerts you choose, if you connect your number.</li>
         <li>To keep the service safe: prevent misuse, fix errors and keep an audit trail of changes inside your business.</li>
         <li>To reply when you contact us.</li>
       </ul>
@@ -61,10 +66,14 @@ export default function PrivacyPage() {
       <ul>
         <li><strong>Sign-in:</strong> Supabase, and Google if you choose Google sign-in.</li>
         <li><strong>Hosting, database and file storage:</strong> our servers, a managed MongoDB database and cloud file storage.</li>
-        <li><strong>Email and WhatsApp:</strong> Resend for email, and the WhatsApp Business platform when you send documents on WhatsApp.</li>
+        <li><strong>Email:</strong> Resend.</li>
+        <li>
+          <strong>WhatsApp:</strong> Meta, through the WhatsApp Business platform. Messages between you and
+          us on WhatsApp pass through Meta, which handles them under its own terms.
+        </li>
         <li>
           <strong>AI features:</strong> OpenAI and Anthropic. When you scan a challan photo or ask the
-          assistant a question, the photo or question and the records needed to answer it are sent to
+          assistant something, in the app or on WhatsApp, the photo, voice note or question and the records needed to answer it are sent to
           them to produce the result. Under their API terms they do not use this data to train their models.
         </li>
         <li><strong>GSTIN lookup:</strong> a GST data provider, when you look up a GSTIN.</li>
@@ -83,6 +92,10 @@ export default function PrivacyPage() {
         We keep your records while your account is active, because bills and payments are business
         records you may need for years. If you ask us to delete your account, we delete your data within
         30 days, apart from what the law requires us to keep, and backups that expire on their own cycle.
+      </p>
+      <p>
+        If you connect WhatsApp, we delete each chat 90 days after its last message. The copy on your
+        phone stays until you delete it. You can disconnect at any time in the app, under Profile.
       </p>
 
       <h2>Your rights</h2>
