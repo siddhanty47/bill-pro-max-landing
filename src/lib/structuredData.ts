@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, SIGNUP_URL, SITE_URL } from "./site";
+import { CONTACT_EMAIL, CONTACT_PHONE, SIGNUP_URL, SITE_URL } from "./site";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
@@ -22,11 +22,18 @@ export const STRUCTURED_DATA = {
       url: SITE_URL,
       logo: `${SITE_URL}/icon.svg`,
       email: CONTACT_EMAIL,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Greater Noida",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
+      },
       description: DESCRIPTION,
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
         email: CONTACT_EMAIL,
+        telephone: CONTACT_PHONE,
         areaServed: "IN",
         availableLanguage: ["en"],
       },

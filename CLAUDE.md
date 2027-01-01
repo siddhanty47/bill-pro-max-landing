@@ -17,7 +17,7 @@ Keep the cookie name in step with the frontend's `OneTapPage.tsx`.
 src/
 ├── app/
 │   ├── layout.tsx            # Fonts, metadata, JSON-LD
-│   ├── page.tsx              # Navbar → Hero → Features → AlsoIncluded → DeviceMorph → Faq → Closing → Footer
+│   ├── page.tsx              # Navbar → Hero → Features → AlsoIncluded → DeviceMorph → Faq → Contact → Closing → Footer
 │   ├── privacy/, terms/, security/  # Legal pages (LegalPage shell); review with owner before changing meaning
 │   ├── docs/                 # /docs/, /docs/[section]/, /docs/[section]/[topic]/ — built from content/docs
 │   ├── sitemap.ts            # Every public URL (docs URLs come from content/docs)
@@ -27,7 +27,7 @@ src/
 │   ├── motion.ts             # Reduced-motion helpers
 │   ├── docs/                 # content.ts (reads content/docs), markdown.ts (figures, callouts, link check)
 │   ├── structuredData.ts     # schema.org JSON-LD (Organization, WebSite, SoftwareApplication) used by layout.tsx
-│   └── site.ts               # APP_URL, SIGNUP_URL (/register), LOGIN_URL, CONTACT_EMAIL, PRIVACY_EMAIL, OWNER_NAME
+│   └── site.ts               # APP_URL, SIGNUP_URL (/register), LOGIN_URL, contact details (email, phone, WhatsApp link, city), PRIVACY_EMAIL, OWNER_NAME
 └── components/
     ├── Navbar/               # Floating frosted-glass header, sticky
     ├── Hero/                 # Copy left, deep green panel with the app right
@@ -36,6 +36,7 @@ src/
     ├── AlsoIncluded/         # Smaller features
     ├── DeviceMorph/          # Pinned scroll: phone rises, turns, becomes a desktop (timeline.ts → CSS vars)
     ├── Faq/                  # Plain <details>; answers must match the app, terms and privacy policy
+    ├── Contact/              # Chat on WhatsApp, phone, email, city
     ├── Closing/              # Last call to action
     ├── LegalPage/            # Reading layout: Navbar + article + Footer
     ├── Docs/                 # DocsShell: sidebar, breadcrumbs, "On this page"; guide body styles

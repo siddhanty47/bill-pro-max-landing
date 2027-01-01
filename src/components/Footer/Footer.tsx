@@ -1,5 +1,6 @@
 import BrandMark from "../shared/BrandMark";
-import { APP_URL, CONTACT_EMAIL, LOGIN_URL, SIGNUP_URL } from "@/lib/site";
+import WhatsAppMark from "../shared/WhatsAppMark";
+import { APP_URL, CONTACT_EMAIL, LOGIN_URL, SIGNUP_URL, WHATSAPP_URL } from "@/lib/site";
 import styles from "./Footer.module.css";
 
 const COLUMNS = [
@@ -28,7 +29,7 @@ const COLUMNS = [
   {
     label: "Company",
     links: [
-      { href: `mailto:${CONTACT_EMAIL}`, text: "Contact us" },
+      { href: "/#contact", text: "Contact us" },
       { href: APP_URL, text: "Open the app" },
     ],
   },
@@ -73,7 +74,16 @@ export default function Footer() {
         ))}
       </div>
       <div className={styles.bottom}>
-        <span>&copy; 2026 Bill Pro Max. Made in India.</span>
+        <span>&copy; 2027 Bill Pro Max. Made in Greater Noida, India.</span>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener"
+          className={styles.social}
+          aria-label="Chat with us on WhatsApp"
+        >
+          <WhatsAppMark size={22} />
+        </a>
       </div>
     </footer>
   );

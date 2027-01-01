@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage/LegalPage";
-import { OWNER_NAME, PRIVACY_EMAIL } from "@/lib/site";
+import { CONTACT_CITY, CONTACT_PHONE, OWNER_NAME, PRIVACY_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy policy | Bill Pro Max",
@@ -21,14 +21,15 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy policy"
       updated="1 January 2027"
+      effective="8 January 2027"
       intro="Bill Pro Max keeps the records of your rental business: parties, sites, stock, challans, bills and payments. This page says what we keep, why, who helps us, how long we keep it, and how you can get it or delete it."
     >
       <h2>Who we are</h2>
       <p>
         Bill Pro Max is a web app for scaffolding and equipment rental businesses in India, at
-        app.billpromax.com. It is run by {OWNER_NAME}, in India. In this policy, &quot;we&quot; means{" "}
+        app.billpromax.com. It is run by {OWNER_NAME}, in {CONTACT_CITY}, India. In this policy, &quot;we&quot; means{" "}
         {OWNER_NAME}, and &quot;you&quot; means the person or business using the app. For any privacy
-        question or complaint, write to {mail}.
+        question or complaint, write to {mail} or call {CONTACT_PHONE}.
       </p>
 
       <h2>What we keep</h2>
@@ -50,6 +51,10 @@ export default function PrivacyPage() {
           <strong>Your chats with the assistant:</strong> what you typed or said (as text), and its answers.
         </li>
         <li>
+          <strong>WhatsApp, if you connect it:</strong> your WhatsApp number, profile name and account
+          id, and the messages, photos and voice notes you send us there.
+        </li>
+        <li>
           <strong>Technical logs:</strong> your IP address, browser, the time and page of each request,
           and errors.
         </li>
@@ -67,6 +72,7 @@ export default function PrivacyPage() {
       <ul>
         <li>To run the app: sign you in, keep your records, work out rent and GST, and make bills and reports.</li>
         <li>To send emails: invitations, bills, payment reminders and messages about your account.</li>
+        <li>To answer you on WhatsApp and send the alerts you choose, if you connect your number.</li>
         <li>To keep the app safe: stop misuse, fix errors and show who changed what in your business.</li>
         <li>To reply when you write to us.</li>
       </ul>
@@ -83,6 +89,10 @@ export default function PrivacyPage() {
         <li><strong>Resend:</strong> sends our emails.</li>
         <li><strong>OpenAI:</strong> the AI features, described below.</li>
         <li><strong>gstincheck.co.in:</strong> GSTIN lookup. It gets only the GSTIN you look up.</li>
+        <li>
+          <strong>Meta:</strong> WhatsApp, if you connect your number or write to us there. Messages
+          between you and us pass through Meta, which handles them under its own terms.
+        </li>
       </ul>
       <p>
         Some of them store or process data outside India, for example in Singapore or the United States.
@@ -91,8 +101,8 @@ export default function PrivacyPage() {
       <h2>AI features</h2>
       <p>
         These work only when you use them. When you scan a challan, ask the assistant something or
-        send it a voice note, we send OpenAI that photo, question or recording, and the records needed
-        to answer, such as party names, items or amounts.
+        send it a voice note, in the app or on WhatsApp, we send OpenAI that photo, question or
+        recording, and the records needed to answer, such as party names, items or amounts.
       </p>
       <ul>
         <li>OpenAI does not use this data to train its models.</li>
@@ -104,7 +114,9 @@ export default function PrivacyPage() {
       <p>
         People you invite can see your business&apos;s records, as far as the role you give them
         allows. If you make a share link for a party, anyone who has the link can see that
-        party&apos;s statement until you turn the link off. We open your records only to fix a problem
+        party&apos;s statement until you turn the link off. A list of items you save as a preset is
+        private unless you choose to show it to all businesses; then every business using the app can
+        see and copy its items and rates, without your name. We open your records only to fix a problem
         or help you, or to keep the app safe. We give data to authorities only when the law requires it.
       </p>
 
@@ -132,6 +144,10 @@ export default function PrivacyPage() {
       <p>
         We may keep something longer only if the law requires it. The law may also require you to keep
         your bills for some years, so download what you need before you delete a business.
+      </p>
+      <p>
+        If you connect WhatsApp, we delete each chat 90 days after its last message. The copy on your
+        phone stays until you delete it. You can disconnect at any time in the app, under Profile.
       </p>
 
       <h2>Your rights</h2>

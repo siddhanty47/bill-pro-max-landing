@@ -14,6 +14,7 @@ export default function TermsPage() {
     <LegalPage
       title="Terms of use"
       updated="1 January 2027"
+      effective="8 January 2027"
       intro={`These terms are the agreement between you and ${OWNER_NAME}, who runs Bill Pro Max ("we"), when you use the app at app.billpromax.com. By creating an account or using the app, you agree to them.`}
     >
       <h2>Your account</h2>
