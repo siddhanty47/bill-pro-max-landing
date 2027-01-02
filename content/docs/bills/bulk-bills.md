@@ -2,12 +2,12 @@
 title: Bill many sites at once
 description: Make the month's bills for all your running sites in one go.
 order: 2
-updated: 30 December 2026
+updated: 2 January 2027
 ---
 
 ## Steps
 
-1. On **Bills**, choose **Bulk generate** under **Tools**.
+1. On **Bills**, choose **Bulk generate** under **Tools**. On a phone, tap **New**, then **Bulk generate**.
 2. Set **Period start**, **Period end** and **Bill date**.
 3. Check the rates: **SGST (%)**, **CGST (%)**, **IGST (%)** and **Discount (%)**. They start from
    your business defaults.
