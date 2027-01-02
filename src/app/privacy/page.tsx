@@ -20,7 +20,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="1 January 2027"
+      updated="2 January 2027"
       effective="8 January 2027"
       intro="Bill Pro Max keeps the records of your rental business: parties, sites, stock, challans, bills and payments. This page says what we keep, why, who helps us, how long we keep it, and how you can get it or delete it."
     >
@@ -100,9 +100,13 @@ export default function PrivacyPage() {
 
       <h2>AI features</h2>
       <p>
-        These work only when you use them. When you scan a challan, ask the assistant something or
-        send it a voice note, in the app or on WhatsApp, we send OpenAI that photo, question or
-        recording, and the records needed to answer, such as party names, items or amounts.
+        These work only when you use them. When you scan a challan, import a list from a PDF or photo,
+        ask the assistant something or send it a voice note, in the app or on WhatsApp, we send OpenAI
+        that file, photo, question or recording, and the records needed to answer, such as party names,
+        items or amounts. When you import an Excel or CSV file whose columns we do not recognise, we send
+        only its headings and the shape of a few cells, not what they say.
+        The files you bring in while setting up a business are kept so you can check what was read. They
+        are deleted when the setup is done, at the latest after 7 days.
       </p>
       <ul>
         <li>OpenAI does not use this data to train its models.</li>

@@ -2,7 +2,7 @@
 title: Add your stock
 description: Add each item you rent out with its unit and how many you own, or import a ready-made list.
 order: 1
-updated: 30 December 2026
+updated: 2 January 2027
 shots:
   - file: inventory.png
     path: /inventory
@@ -40,6 +40,8 @@ purchase you haven't entered yet.
 
 A preset is a saved list of items. Under **Tools**, use **Import preset** to add a common
 scaffolding list in one go, then change quantities. Use **Create preset** to save your own list.
+
+Already have a list? Use **Import a file** with your Excel file, PDF or a photo of your register.
 
 > **Tip:** Keep item names the way your team writes them on paper challans. The photo scan
 > matches handwriting to these names. See [Scan a challan photo](/docs/challans/scan-a-challan-photo/).
