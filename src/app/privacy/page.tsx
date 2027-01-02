@@ -105,6 +105,8 @@ export default function PrivacyPage() {
         that file, photo, question or recording, and the records needed to answer, such as party names,
         items or amounts. When you import an Excel or CSV file whose columns we do not recognise, we send
         only its headings and the shape of a few cells, not what they say.
+        The files you bring in while setting up a business are kept so you can check what was read. They
+        are deleted when the setup is done, at the latest after 7 days.
       </p>
       <ul>
         <li>OpenAI does not use this data to train its models.</li>
